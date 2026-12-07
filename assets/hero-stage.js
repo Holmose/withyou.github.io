@@ -137,6 +137,7 @@ function renderStrip() {
 
 /* ── 舞台 ── */
 let renderer = null, camera = null, three = null;
+let onScreen = true;
 const S = { px: 0, py: 0, pz: 30, line: 0, burst: 0, warm: 0, dim: 1 };
 const view = { s: .5, v: .5, fw: .6, x0: X(5) - 1.3, x1: X(8) + 1.3 };
 let P = [], curve = null, line = null, burst = null, warm = null, nodes = [], dust = null;
@@ -236,6 +237,7 @@ function buildScene() {
     stage.appendChild(el);
     return el;
   });
+  bubs.forEach((b) => { b.el._w = b.el.offsetWidth; b.el._h = b.el.offsetHeight; });
   ruler = document.createElement('div');
   ruler.className = 'ruler';
   stage.appendChild(ruler);
@@ -267,6 +269,7 @@ function resize() {
   renderer.setSize(rect.width, rect.height, false);
   camera.aspect = rect.width / rect.height;
   camera.updateProjectionMatrix();
+  bubs.forEach((b) => { b.el._w = b.el.offsetWidth; b.el._h = b.el.offsetHeight; });
   frame(view);
 }
 
@@ -279,7 +282,7 @@ function place(el, w, dx, dy, sc) {
 // 气泡要完整落在舞台里：按自身尺寸夹住中心点
 function placeIn(el, w, dx, dy, sc) {
   proj.copy(w).project(camera);
-  const bw = el.offsetWidth * sc / 2 + 8, bh = el.offsetHeight * sc / 2 + 8;
+  const bw = el._w * sc / 2 + 8, bh = el._h * sc / 2 + 8;
   const cx = Math.max(bw, Math.min(rect.width - bw, (proj.x * .5 + .5) * rect.width + dx));
   const cy = Math.max(bh, Math.min(rect.height - bh, (-proj.y * .5 + .5) * rect.height + dy));
   el.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%) scale(${sc})`;
@@ -288,8 +291,9 @@ function placeIn(el, w, dx, dy, sc) {
 const clock = new THREE.Clock();
 function tick() {
   if (!renderer) return;
+  requestAnimationFrame(tick);
+  if (!onScreen) return;
   const t = clock.getElapsedTime();
-  rect = stage.getBoundingClientRect();
   camera.position.set(S.px, S.py, S.pz);
   camera.lookAt(S.px, S.py, 0);
   const inR = (x) => sstep(view.x0 - .2, view.x0 + .5, x) * (1 - sstep(view.x1 - .5, view.x1 + .2, x));
@@ -342,7 +346,6 @@ function tick() {
   if (pulse) { place(pulse, P[scene.intro[1]], 0, 0, 1); pulse.style.opacity = bubOn; }
 
   renderer.render(three, camera);
-  requestAnimationFrame(tick);
 }
 
 /* ── 演出 ── */
@@ -423,7 +426,12 @@ const gl = initThree();
 document.documentElement.classList.add(gl ? 'has-gl' : 'no-gl');
 $('#fallback').hidden = true;
 liveEl.hidden = false;
-if (gl) { buildScene(); resize(); addEventListener('resize', resize); }
+if (gl) {
+  buildScene();
+  resize();
+  addEventListener('resize', resize);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(stage);
+}
 reset();
 tick();
 window.__hero = { ok: gl, si: () => si, S, view, get scene() { return scene; } };
