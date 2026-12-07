@@ -60,7 +60,6 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 ::selection { color: var(--stage); background: var(--primary); }
 .container { width: min(var(--container), calc(100% - 64px)); margin: auto; }
-.mono { font-family: var(--mono); }
 .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--primary); font: 600 11px/1 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
 .eyebrow::before { width: 26px; height: 1px; content: ''; background: currentColor; }
 .navbar { position: fixed; inset: 0 0 auto; z-index: 30; transition: background .3s, box-shadow .3s, backdrop-filter .3s; }
@@ -117,7 +116,6 @@ button { font: inherit; }
 .why h4, .foot h4 { margin-bottom: 8px; color: var(--ink-3); font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .why p { font-size: 14.5px; line-height: 1.95; }
 .why p + p { margin-top: 4px; }
-.nb { white-space: nowrap; }
 .tref { display: inline-flex; align-items: center; margin: 0 2px; padding: 1px 7px; border-radius: 6px; font: 600 12px/1.7 var(--mono); vertical-align: 2px; transition: background .15s, transform .12s ease-out; }
 .tref:active { transform: scale(.95); }
 .tref-q { color: oklch(.45 .1 255); background: oklch(.45 .1 255 / .1); }
@@ -176,79 +174,40 @@ button { font: inherit; }
 .section-heading p { max-width: 550px; margin-top: 19px; color: var(--ink-2); font-size: 16px; line-height: 1.9; }
 .tint-section { background: linear-gradient(180deg, var(--stage), var(--stage-2) 55%, var(--stage)); }
 .tint-section::before { position: absolute; inset: 0; content: ''; opacity: .5; background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 64px, linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/64px 100%; mask-image: linear-gradient(to bottom, #000, transparent 72%); }
-.engine-deploy { display: flex; width: max-content; margin: 38px auto 0; align-items: center; gap: 9px; padding: 11px 24px; border: 1px solid oklch(.5 .1 70 / .3); border-radius: 999px; color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .1em; }
-.engine-deploy::before { width: 7px; height: 7px; border-radius: 50%; content: ''; background: var(--glint); box-shadow: 0 0 0 3px oklch(.8 .115 85 / .2); }
-.method-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.pillar-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.pillar-weak { margin-top: 13px; padding: 10px 13px; border: 1px solid oklch(.5 .1 70 / .25); border-radius: 9px; color: var(--gold); font-size: 12px; line-height: 1.7; }
-.pillar-weak::before { content: '⚠ '; }
-.tier-note { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 38px; margin-top: 38px; color: var(--ink-2); font-size: 13px; }
-.tier-note b { margin-right: 7px; color: var(--gold); font-weight: 650; }
-.tier-foot { max-width: 620px; margin: 17px auto 0; position: relative; z-index: 1; color: var(--ink-2); font-size: 12.5px; line-height: 1.85; text-align: center; opacity: .8; }
-.method-card { padding: 25px 21px 23px; border: 1px solid var(--line); border-radius: 17px; background: oklch(1 0 0 / .45); transition: transform .35s var(--ease-cine), border-color .35s, background .35s; }
-.method-card:hover { border-color: var(--gold); background: oklch(1 0 0 / .7); transform: translateY(-4px) rotateX(2deg); }
-.method-index { color: var(--primary); font: 600 12px var(--mono); }
-.method-card h3 { margin: 36px 0 9px; font-size: 19px; }
-.method-card p { color: var(--ink-2); font-size: 13px; line-height: 1.8; }
-.method-card p { color: var(--ink-2); }
-.method-arrow { margin-top: 28px; color: var(--gold); font: 18px var(--mono); }
-.gallery-section { overflow: hidden; padding-bottom: 170px; }
-.gallery-stage { position: relative; min-height: 590px; perspective: 1200px; }
-.gallery-stage::before { position: absolute; inset: 16% 10% 0; content: ''; border: 1px solid var(--grid-line); border-radius: 50%; transform: rotateX(66deg); }
-.gallery-floor { position: absolute; right: -25%; bottom: 8%; left: -25%; height: 45%; background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 45px, linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/45px 100%; transform: rotateX(67deg); mask-image: linear-gradient(to top, #000, transparent 75%); }
-.gallery-track { position: relative; z-index: 1; display: flex; min-height: 560px; align-items: center; justify-content: center; transform-style: preserve-3d; }
-.gallery-panel { position: absolute; width: min(490px, 42vw); overflow: hidden; border: 1px solid oklch(.25 .03 262 / .26); border-radius: 18px; background: oklch(1 0 0 / .72); box-shadow: 0 30px 70px oklch(.25 .03 262 / .18); transform-style: preserve-3d; transition: transform .5s var(--ease-cine), box-shadow .5s; }
-.gallery-panel:hover { z-index: 5 !important; box-shadow: 0 40px 90px oklch(.25 .03 262 / .27); transform: translate3d(0, -16px, 50px) rotateY(0) rotateX(0) !important; }
-.gallery-panel:nth-child(1) { z-index: 3; transform: translate3d(-255px, 32px, -80px) rotateY(22deg) rotateX(3deg); }
-.gallery-panel:nth-child(2) { z-index: 4; transform: translate3d(0, -18px, 40px) rotateY(0) rotateX(0); }
-.gallery-panel:nth-child(3) { z-index: 2; transform: translate3d(255px, 32px, -80px) rotateY(-22deg) rotateX(3deg); }
-.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--line); background: oklch(1 0 0 / .58); }
-.panel-title { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; }
-.panel-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--glint); box-shadow: 0 0 0 4px oklch(.8 .115 85 / .18); }
-.panel-meta { color: var(--ink-2); font: 10px var(--mono); }
-.panel-body { min-height: 275px; padding: 21px; background: linear-gradient(145deg, oklch(1 0 0 / .78), oklch(.95 .012 95 / .67)); }
-.chat-window { display: grid; gap: 13px; }
-.bubble { width: 72%; padding: 12px 14px; border-radius: 13px 13px 13px 4px; background: oklch(.93 .02 95); color: var(--ink-2); font-size: 12px; line-height: 1.7; }
-.bubble.self { justify-self: end; border-radius: 13px 13px 4px 13px; color: white; background: var(--primary); }
-.analysis-lines { display: grid; gap: 11px; }
-.analysis-line { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; font-size: 11px; }
-.analysis-line b { color: var(--primary); font: 500 10px var(--mono); }
-.analysis-line span { height: 7px; overflow: hidden; border-radius: 10px; background: oklch(.25 .03 262 / .1); }
-.analysis-line i { display: block; width: var(--w); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--glint)); }
-.reply-box { padding: 14px; border: 1px solid oklch(.5 .1 70 / .28); border-radius: 13px; background: oklch(.5 .1 70 / .08); }
-.analysis-lines + .reply-box { margin-top: 22px; }
-.reply-box small { color: var(--gold); font: 600 10px var(--mono); letter-spacing: .08em; }
-.reply-box p { margin-top: 9px; font-size: 13px; line-height: 1.7; }
-.panel-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; color: var(--ink-2); border-top: 1px solid var(--line); font-size: 11px; }
-.panel-foot strong { color: var(--primary); font: 600 11px var(--mono); }
-.gallery-caption { position: relative; z-index: 2; margin-top: 25px; text-align: center; color: var(--ink-2); font-size: 13px; }
-.gallery-caption b { color: var(--primary); }
-.feature-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
-.feature-card { min-height: 285px; padding: 29px; overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, oklch(1 0 0 / .68), oklch(.95 .012 95 / .58)); }
-.feature-card.large { position: relative; }
-.feature-card.large::after { position: absolute; right: -8%; bottom: -30%; width: 310px; height: 310px; content: ''; border: 1px solid oklch(.25 .03 262 / .2); border-radius: 50%; box-shadow: 0 0 0 35px oklch(.25 .03 262 / .035), 0 0 0 70px oklch(.25 .03 262 / .025); }
-.feature-card h3 { margin: 38px 0 11px; font-size: 25px; letter-spacing: -.04em; }
-.feature-card p { max-width: 420px; color: var(--ink-2); font-size: 14px; line-height: 1.9; }
-.feature-list { display: grid; gap: 12px; }
-.feature-item { display: flex; gap: 14px; padding: 17px; border-bottom: 1px solid var(--line); }
-.feature-item:last-child { border-bottom: 0; }
-.feature-item b { display: grid; width: 31px; height: 31px; flex: none; place-items: center; color: var(--primary); border: 1px solid var(--line); border-radius: 9px; font: 600 12px var(--mono); }
-.feature-item h4 { font-size: 14px; }
-.feature-item p { margin-top: 4px; font-size: 12px; line-height: 1.65; }
+.things, .gate, .track { position: relative; z-index: 1; }
+.things { display: grid; grid-template-columns: 1fr max-content; gap: 22px; }
+.things svg, .gate svg, .track svg { display: block; width: 100%; height: auto; overflow: visible; }
+.things path, .gate path, .track path { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1 1; }
+.things path.thin { stroke-width: 2; }
+.things path.g, .gate path.g, .track path.g { stroke: var(--gold); }
+.things .dot, .gate .dot { fill: var(--ink); }
+.things .ring { fill: var(--stage); stroke: var(--gold); stroke-width: 3.5; }
+.things-labels { display: grid; grid-template-rows: repeat(3, 1fr); align-items: center; list-style: none; }
+.things-labels li { font-size: clamp(15px, 1.6vw, 21px); font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.gate .node { fill: var(--stage); stroke: var(--ink); stroke-width: 3.5; transition: stroke .35s; }
+.gate .node.on { stroke: var(--gold); }
+.track .dots circle { fill: var(--ink); }
+.gate b, .track b { position: absolute; transform: translateX(-50%); font-size: clamp(13px, 1.4vw, 19px); font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.gate b { top: 66%; }
+.gate b.g, .track b.g { color: var(--gold); }
+.faq-section { padding: 90px 0; }
+.faq-all > summary { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border: 1px solid var(--line); border-radius: 16px; background: oklch(1 0 0 / .45); font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; transition: border-color .3s; }
+.faq-all > summary::-webkit-details-marker { display: none; }
+.faq-all > summary:hover { border-color: var(--gold); }
+.faq-all > summary::after { content: '+'; color: var(--gold); font: 400 22px/1 var(--mono); }
+.faq-all[open] > summary { margin-bottom: 14px; }
+.faq-all[open] > summary::after { content: '−'; }
+@media (max-width: 600px) {
+  .things { gap: 14px; }
+  .things path { stroke-width: 8; }
+  .things path.thin { stroke-width: 5; }
+}
 .cta-section { padding: 150px 0 165px; text-align: center; }
 .cta-orbit { position: absolute; left: 50%; width: 540px; height: 540px; border: 1px solid var(--grid-line); border-radius: 50%; transform: translateX(-50%) rotateX(65deg); pointer-events: none; }
 .cta-section .section-heading { position: relative; z-index: 1; margin: auto; }
 .cta-section .section-heading p { margin-right: auto; margin-left: auto; }
 .cta-section .button-primary { margin-top: 30px; }
 .footer { padding: 29px 0; border-top: 1px solid var(--line); }
-.quick-section { background: linear-gradient(180deg, var(--stage), var(--stage-2) 55%, var(--stage)); }
-.quick-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.quick-card { padding: 25px 22px; border: 1px solid var(--line); border-radius: 17px; background: oklch(1 0 0 / .55); box-shadow: 0 16px 36px oklch(.35 .06 95 / .06); transition: transform .35s var(--ease-cine), border-color .35s; }
-.quick-card:hover { border-color: var(--gold); transform: translateY(-4px); }
-.quick-card .index { color: var(--primary); font: 600 12px var(--mono); }
-.quick-card h3 { margin: 26px 0 8px; font-size: 19px; }
-.quick-card p { color: var(--ink-2); font-size: 13px; line-height: 1.8; }
-.quick-card strong { display: inline-block; margin-top: 19px; color: var(--gold); font-size: 12px; }
 .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .faq { padding: 23px; border: 1px solid var(--line); border-radius: 16px; background: oklch(1 0 0 / .45); transition: border-color .35s; }
 .faq:hover { border-color: var(--gold); }
@@ -260,7 +219,6 @@ button { font: inherit; }
 .footer-links { display: flex; gap: 20px; }
 .footer-links a:hover { color: var(--primary); }
 .reveal { opacity: 0; transform: translateY(35px); }
-.reveal.is-visible { opacity: 1; transform: none; transition: opacity .8s var(--ease-cine), transform .8s var(--ease-cine); }
 @media (max-width: 900px) {
   .nav-links { display: none; }
   .hero { display: block; padding-top: 64px; }
@@ -269,28 +227,17 @@ button { font: inherit; }
   .hero-panel > * { max-width: none; }
   .stage-cap { top: auto; bottom: 8px; left: 12px; right: auto; max-width: 54%; padding: 3px 9px; border-radius: 9px; background: oklch(.982 .005 95 / .9); text-align: left; font-size: 12px; line-height: 1.5; }
   .mobile-toggle { display: block; }
-  .method-grid, .quick-grid { grid-template-columns: repeat(2, 1fr); }
-  .gallery-panel { width: min(430px, 58vw); }
-  .gallery-panel:nth-child(1) { transform: translate3d(-22vw, 34px, -80px) rotateY(18deg) rotateX(3deg); }
-  .gallery-panel:nth-child(3) { transform: translate3d(22vw, 34px, -80px) rotateY(-18deg) rotateX(3deg); }
 }
 @media (max-width: 620px) {
   .container { width: min(100% - 40px, var(--container)); }
   .nav-inner { min-height: 64px; }
   .navbar .nav-cta { display: none; }
   .button-primary { width: 100%; }
-  .method-grid, .feature-grid, .pillar-grid, .quick-grid, .faq-grid { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
   .section { padding: 92px 0; }
   .section-heading { margin-bottom: 38px; }
-  .section-heading h2 { font-size: 39px; }
+  .section-heading h2 { font-size: 32px; }
   .section-heading p { font-size: 14px; }
-  .gallery-stage { min-height: 680px; }
-  .gallery-track { min-height: 620px; }
-  .gallery-panel { position: absolute; width: 92vw; }
-  .gallery-panel:nth-child(1) { transform: translate3d(-2vw, 105px, -80px) rotateY(8deg) rotateX(3deg) scale(.88); }
-  .gallery-panel:nth-child(2) { transform: translate3d(0, -10px, 40px) scale(.94); }
-  .gallery-panel:nth-child(3) { transform: translate3d(2vw, 220px, -80px) rotateY(-8deg) rotateX(3deg) scale(.88); }
-  .feature-card { min-height: 0; padding: 23px; }
   .cta-orbit { width: 350px; height: 350px; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
 }
@@ -301,11 +248,10 @@ button { font: inherit; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .navbar.scrolled, .mobile-menu { background: var(--stage); backdrop-filter: none; }
-  .gallery-panel { background: var(--stage-2); }
 }
 @media (prefers-contrast: more) {
   .navbar.scrolled { background: var(--stage); box-shadow: 0 1px 0 var(--line); }
-  .method-card, .gallery-panel, .feature-card, .opt, .scene { border-color: var(--ink-2); }
+  .opt, .scene { border-color: var(--ink-2); }
 }
 </style>
 </head>
@@ -314,11 +260,9 @@ button { font: inherit; }
   <div class="container nav-inner">
     <a class="brand" href="#top"><img class="brand-mark" src="assets/logo-mark.svg" alt="WithYou 关系智能助理" width="30" height="30"><span>WithYou</span></a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="#principle">关系原理</a>
-      <a href="#training">带练方式</a>
-      <a href="#engine">节奏引擎</a>
+      <a href="#principle">三件事</a>
       <a href="#method">怎么判断</a>
-      <a href="#capabilities">核心能力</a>
+      <a href="#engine">节奏引擎</a>
       <a href="#faq">常见问题</a>
       <a href="#contact">联系</a>
     </nav>
@@ -326,11 +270,9 @@ button { font: inherit; }
     <button class="mobile-toggle" id="mobileToggle" aria-label="打开菜单" aria-expanded="false">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#principle">关系原理</a>
-    <a href="#training">带练方式</a>
-    <a href="#engine">节奏引擎</a>
+    <a href="#principle">三件事</a>
     <a href="#method">怎么判断</a>
-    <a href="#capabilities">核心能力</a>
+    <a href="#engine">节奏引擎</a>
     <a href="#faq">常见问题</a>
     <a href="#contact">联系</a>
   </div>
@@ -369,86 +311,61 @@ button { font: inherit; }
   </section>
   <section class="section tint-section" id="principle">
     <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">关系原理 · PRINCIPLE</div><h2>关系不是在对话框里<em>赢</em>出来的</h2><p>WithYou 带了这么多年复盘之后看到的真相：绝大多数人卡的，不是缺少一招高明的回复——是三件基础动作长期做不出来。把它们练成本能，关系自然往前走。</p></div>
-      <div class="pillar-grid">
-        <article class="method-card reveal"><div class="method-index">01 · 会展示</div><h3>让她看见你是谁</h3><p>真实的生活、分寸感和有意思的日常，比任何一段精心设计的话术都更能建立吸引。</p><p class="pillar-weak">常见卡点：不敢展示、朋友圈空白、聊天只有提问没有自己。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">02 · 会表达</div><h3>把感受说出来</h3><p>直接、具体、不讨好。说「我感觉」而不是猜谜和暗示，对方才知道怎么回应你。</p><p class="pillar-weak">常见卡点：习惯压抑、用试探代替表达、情绪上头时才输出。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">03 · 会修复</div><h3>把推远的关系收回来</h3><p>破坏关系的行为人人都有：追问、施压、阴阳、冷处理。会修复的人才走得远。</p><p class="pillar-weak">常见卡点：本能反击、过度解释、用消失表达不满。</p><div class="method-arrow">↘</div></article>
+      <div class="section-heading reveal"><div class="eyebrow">三件事 · THREE THINGS</div><h2>三个动作<br>决定关系的<em>走向</em></h2><p>展示、表达、修复。每一轮只抓一件，做到位。</p></div>
+      <div class="things reveal">
+        <svg viewBox="0 0 900 420" aria-hidden="true">
+          <circle class="dot" cx="8" cy="210" r="8"/>
+          <path pathLength="1" d="M8 210C200 210 300 130 470 90"/>
+          <path class="thin" pathLength="1" d="M470 90C600 50 750 30 900 24"/>
+          <path class="thin" pathLength="1" d="M470 90C620 75 760 63 900 63"/>
+          <path class="thin" pathLength="1" d="M470 90C600 110 750 102 900 102"/>
+          <path pathLength="1" d="M8 210H560"/>
+          <path class="g" pathLength="1" d="M900 210H500"/>
+          <circle class="ring" cx="500" cy="210" r="10"/>
+          <path pathLength="1" d="M8 210C200 210 280 357 430 357"/>
+          <path pathLength="1" d="M570 357H900"/>
+          <path class="g" pathLength="1" d="M430 357H570"/>
+        </svg>
+        <ul class="things-labels"><li>会展示</li><li>会表达</li><li>会修复</li></ul>
       </div>
-    </div>
-  </section>
-  <section class="section tint-section" id="training">
-    <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">带练方式 · TRAINING</div><h2>稳定的重复，<em>才是</em>捷径</h2><p>带练不是每节课讲一个新道理。是把经过验证的基础动作，一遍一遍练到你能稳定做出来：练 → 复盘 → 纠偏 → 微调，直到内化。</p></div>
-      <div class="pillar-grid">
-        <article class="method-card reveal"><div class="method-index">STEP 01</div><h3>固定动作反复练</h3><p>每一轮抓住当下最该补的那一个动作，不求全，只求做到。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">STEP 02</div><h3>每轮复盘纠偏</h3><p>发上来的记录逐轮对照：哪里走样了、为什么、下一轮怎么改。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">STEP 03</div><h3>因人做微调</h3><p>你的性格和对方的反馈是唯一的变数。框架打底，节奏按人调。</p><div class="method-arrow">✓</div></article>
-      </div>
-      <div class="tier-note reveal"><span><b>学员版</b> 先把地基跑通</span><span><b>私教版</b> 带练纠偏 · 因人微调</span><span><b>导师版</b> 深度认知探讨</span></div>
-      <p class="tier-foot reveal">新方法来自对大量真实案例的复盘和沉淀，不是每次现挂的彩蛋——地基稳定了，上层的方法才接得住。</p>
     </div>
   </section>
   <section class="section tint-section" id="method">
     <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">判断优先 · METHOD</div><h2>不是急着教你怎么回<br>而是先帮你看<em>明白情况</em></h2><p>判断是练习的地基：每一次建议，都从语境开始——先盘一遍整体脉络，把局面拆开，再决定这一轮练什么、做什么。</p></div>
-      <div class="method-grid">
-        <article class="method-card reveal"><div class="method-index">01 / 04</div><h3>把信息放回现场</h3><p>聊天记录、对方画像、过去的互动，都属于同一个真实现场。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">02 / 04</div><h3>判断双方状态</h3><p>区分你的焦虑和对方的回应，不让单一情绪替你做决定。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">03 / 04</div><h3>找到核心矛盾</h3><p>她是在试探、犹豫、冷却，还是只是需要一点空间。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">04 / 04</div><h3>选择合适动作</h3><p>接住、起伏、勾子、推进或回收，每一步都有边界。</p><div class="method-arrow">→</div></article>
+      <div class="section-heading reveal"><div class="eyebrow">判断优先 · METHOD</div><h2>不是急着教你怎么回<br>是先帮你<em>看清情况</em></h2><p>三个判断先落地，才轮到下一句。</p></div>
+      <div class="gate reveal">
+        <svg viewBox="0 0 900 220" aria-hidden="true">
+          <circle class="dot" cx="8" cy="110" r="8"/>
+          <path pathLength="1" d="M8 110H580"/>
+          <path class="g" pathLength="1" d="M580 110H900"/>
+          <circle class="node" cx="180" cy="110" r="11"/>
+          <circle class="node" cx="360" cy="110" r="11"/>
+          <circle class="node" cx="540" cy="110" r="11"/>
+        </svg>
+        <b style="left:20%">态度</b><b style="left:40%">阶段</b><b style="left:60%">窗口</b><b class="g" style="left:82%">下一句</b>
       </div>
     </div>
   </section>
   <section class="section tint-section" id="engine">
     <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">引擎升级 · RHYTHM ENGINE</div><h2>不止看这一句<br>还能看<em>整体节奏</em></h2><p>自研关系节奏引擎已随全版本上线。带练不靠记忆，靠系统：WithYou 持续记录这段关系的进展——走到哪一步、哪些事还没收尾，每次分析先帮你把整体脉络盘一遍，再处理当下这一步。</p></div>
-      <div class="method-grid">
-        <article class="method-card reveal"><div class="method-index">01 / 04</div><h3>看清进度</h3><p>关系走到第几步，全局在案，不用每次从头回忆。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">02 / 04</div><h3>待收尾清单</h3><p>邀过的约、问过的问题自动跟踪，谁还没回一目了然。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">03 / 04</div><h3>每轮盘点</h3><p>每次分析开头，先给整体节奏和本轮重点，再说下一句。</p><div class="method-arrow">↘</div></article>
-        <article class="method-card reveal"><div class="method-index">04 / 04</div><h3>换对话不丢</h3><p>节奏跟着「这段关系」走，不属于任何一次聊天。</p><div class="method-arrow">✓</div></article>
-      </div>
-      <div class="engine-deploy reveal">全版本上线 · 学员版 / 私教版 / 导师版</div>
-    </div>
-  </section>
-  <section class="section gallery-section" id="gallery">
-    <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">空间画廊 · SPATIAL CHAT</div><h2>把复杂的关系<br>放进一个<em>可理解的空间</em></h2><p>从一句消息，到完整的判断链路。你看到的不只是答案，而是 WithYou 如何陪你走完这一次分析。</p></div>
-      <div class="gallery-stage reveal">
-        <div class="gallery-floor"></div>
-        <div class="gallery-track">
-          <article class="gallery-panel"><div class="panel-head"><div class="panel-title"><span class="panel-dot"></span>聊天输入</div><span class="panel-meta">WITHYOU / 2.3</span></div><div class="panel-body"><div class="chat-window"><div class="bubble">她最近回复越来越短，我不知道是不是哪里做错了。</div><div class="bubble self">把你们最近的对话发给我，我先帮你看语境。</div><div class="bubble">好，我想知道现在应该继续聊还是先停一下。</div></div></div><div class="panel-foot"><span>语境还原中</span><strong>01 / 04</strong></div></article>
-          <article class="gallery-panel"><div class="panel-head"><div class="panel-title"><span class="panel-dot"></span>关系判断</div><span class="panel-meta">ANALYSIS / LIVE</span></div><div class="panel-body"><div class="analysis-lines"><div class="analysis-line"><b>回复频率</b><span><i style="--w:58%"></i></span></div><div class="analysis-line"><b>话题延展</b><span><i style="--w:39%"></i></span></div><div class="analysis-line"><b>情绪浓度</b><span><i style="--w:72%"></i></span></div><div class="analysis-line"><b>主动投入</b><span><i style="--w:46%"></i></span></div></div><div class="reply-box"><small>当前判断 · 黄灯</small><p>不是明确拒绝，更像是最近压力高、回应能量下降。先降低推进感。</p></div></div><div class="panel-foot"><span>阶段：轻熟 / 冷却边缘</span><strong>02 / 04</strong></div></article>
-          <article class="gallery-panel"><div class="panel-head"><div class="panel-title"><span class="panel-dot"></span>下一步策略</div><span class="panel-meta">ACTION / READY</span></div><div class="panel-body"><div class="reply-box"><small>推荐回复</small><p>“感觉你最近有点忙，先忙你的。等你有空了再聊。”</p></div><div class="analysis-lines" style="margin-top:18px"><div class="analysis-line"><b>动作</b><span><i style="--w:88%"></i></span></div><div class="analysis-line"><b>风险</b><span><i style="--w:22%"></i></span></div></div></div><div class="panel-foot"><span>动作：回收 · 给空间</span><strong>03 / 04</strong></div></article>
-        </div>
-      </div>
-      <p class="gallery-caption"><b>一条消息</b> 只是入口，真正重要的是它背后的关系现场。</p>
-    </div>
-  </section>
-  <section class="section" id="capabilities">
-    <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">核心能力 · CAPABILITIES</div><h2>你练出来的不只是几句话<br>而是更会<em>看懂人</em></h2></div>
-      <div class="feature-grid">
-        <article class="feature-card large reveal"><div class="eyebrow">LONG MEMORY</div><h3>记住关系的来路</h3><p>每一次分析都不悬空。对方的节奏、你们的经历、上次没有说完的事，会成为下一次判断的一部分。</p></article>
-        <article class="feature-card reveal"><div class="feature-list"><div class="feature-item"><b>01</b><div><h4>画像管理</h4><p>把零散信息沉淀成能用的关系档案。</p></div></div><div class="feature-item"><b>02</b><div><h4>时间线</h4><p>回看变化，而不是被当下的一句话带走。</p></div></div><div class="feature-item"><b>03</b><div><h4>节奏记录</h4><p>整体节奏持续记录，回看走向更有依据。</p></div></div><div class="feature-item"><b>04</b><div><h4>安全边界</h4><p>重要判断留给你，建议不替你承诺现实行动。</p></div></div></div></article>
+      <div class="section-heading reveal"><div class="eyebrow">节奏引擎 · RHYTHM ENGINE</div><h2>换对话不丢<br>关系进度<em>一直在案</em></h2><p>节奏跟着这段关系走，不属于任何一次聊天。</p></div>
+      <div class="track reveal">
+        <svg viewBox="0 0 900 340" aria-hidden="true">
+          <path pathLength="1" d="M8 90H760"/>
+          <path pathLength="1" d="M140 180H760"/>
+          <path pathLength="1" d="M320 270H760"/>
+          <path class="g" pathLength="1" d="M760 60V300"/>
+          <path class="g" pathLength="1" d="M760 90H900"/>
+          <g class="dots"><circle cx="200" cy="90" r="6"/><circle cx="400" cy="90" r="6"/><circle cx="600" cy="90" r="6"/><circle cx="300" cy="180" r="6"/><circle cx="500" cy="180" r="6"/><circle cx="700" cy="180" r="6"/><circle cx="450" cy="270" r="6"/><circle cx="600" cy="270" r="6"/></g>
+        </svg>
+        <b class="g" style="left:84.4%;top:3%">同一段进度</b>
       </div>
     </div>
   </section>
-  <section class="section quick-section" id="quick">
+  <section class="section faq-section" id="faq">
     <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">QUICK START · 4 STEPS</div><h2>带练循环<br>四步<em>走一轮</em></h2><p>带练是一个循环，不是一次咨询：发记录、看盘点、练动作、回看复盘。每一轮都让下一个动作更准。</p></div>
-      <div class="quick-grid">
-        <article class="quick-card reveal"><div class="index">01 / INPUT</div><h3>把记录发进来</h3><p>复制文字、粘贴聊天记录，或通过上传入口提交截图和文件。真实的对话是最好的练习材料。</p><strong>入口：聊天页输入框</strong></article>
-        <article class="quick-card reveal"><div class="index">02 / READ</div><h3>先看盘点，再看这一步</h3><p>先看整体脉络：走到第几步、哪些事还没收尾，再确认双方状态和本轮重点。</p><strong>入口：分析结果卡</strong></article>
-        <article class="quick-card reveal"><div class="index">03 / DRILL</div><h3>练今天这一动作</h3><p>每一轮抓一个动作来练：展示、表达或修复。对照建议去做，不求全，只求做得到位。</p><strong>入口：推荐动作 / 推荐回复</strong></article>
-        <article class="quick-card reveal"><div class="index">04 / REVIEW</div><h3>回看复盘再进下一轮</h3><p>回到聊天档案和画像看趋势：动作做到位了吗？节奏有没有变化？带着结论进下一轮。</p><strong>入口：聊天档案 / 时间线</strong></article>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">FAQ · 常见问题</div><h2>带练中最常问的<br><em>几个问题</em></h2></div>
+      <details class="faq-all reveal">
+      <summary>常见问题 · 9 条</summary>
       <div class="faq-grid">
         <article class="faq reveal"><h3>我应该发多长的聊天记录？</h3><p>优先发最近能体现变化的几轮，再补充必要背景。太短看不出节奏，太长可以分批发送。</p></article>
         <article class="faq reveal"><h3>一定要先建画像吗？</h3><p>不需要。临时分析可以直接从聊天页开始；确定要长期跟进时，再建立对象档案。</p></article>
@@ -460,6 +377,7 @@ button { font: inherit; }
         <article class="faq reveal"><h3>更深层的内容什么时候学？</h3><p>按档位来：学员版先把基础动作跑通，私教版做带练纠偏和因人微调，导师版再进行更深的认知探讨。地基稳了，上层才接得住。</p></article>
         <article class="faq reveal"><h3>WithYou 是替我聊天吗？</h3><p>不是。它负责看懂局面、给出依据和练习重点，决定和表达始终由你来——练的就是你自己的动作。</p></article>
       </div>
+      </details>
     </div>
   </section>
   <section class="section cta-section">
@@ -502,8 +420,22 @@ if (window.gsap && window.ScrollTrigger && !reducedMotion) {
   gsap.utils.toArray('.reveal').forEach((element, index) => {
     gsap.to(element, { scrollTrigger: { trigger: element, start: 'top 84%', once: true }, opacity: 1, y: 0, duration: .8, delay: (index % 4) * .07, ease: 'power3.out' });
   });
-  gsap.to('.gallery-panel:nth-child(1)', { scrollTrigger: { trigger: '.gallery-stage', start: 'top bottom', end: 'bottom top', scrub: 1 }, x: -275, rotationY: 25, y: 18 });
-  gsap.to('.gallery-panel:nth-child(3)', { scrollTrigger: { trigger: '.gallery-stage', start: 'top bottom', end: 'bottom top', scrub: 1 }, x: 275, rotationY: -25, y: 18 });
+  gsap.set('.things path, .gate path, .track path', { strokeDashoffset: 1 });
+  gsap.timeline({ scrollTrigger: { trigger: '.things', start: 'top 78%', once: true } })
+    .to('.things path', { strokeDashoffset: 0, duration: .9, stagger: .17, ease: 'power2.out' })
+    .fromTo('.things .ring', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(2)', transformOrigin: '50% 50%' }, '-=0.5')
+    .to('.things path.g', { opacity: .5, duration: 1.7, repeat: -1, yoyo: true, ease: 'sine.inOut' }, '+=0.4');
+
+  const nodes = gsap.utils.toArray('.gate .node');
+  const gate = gsap.timeline({ scrollTrigger: { trigger: '.gate', start: 'top 78%', once: true } });
+  gate.to('.gate path:not(.g)', { strokeDashoffset: 0, duration: .9, ease: 'power2.out' });
+  nodes.forEach((n, i) => gate.call(() => n.classList.add('on'), null, 1 + i * .3));
+  gate.to('.gate path.g', { strokeDashoffset: 0, duration: .8, ease: 'power2.out' }, 2.1);
+
+  gsap.timeline({ scrollTrigger: { trigger: '.track', start: 'top 78%', once: true } })
+    .to('.track path:not(.g)', { strokeDashoffset: 0, duration: .9, stagger: .22, ease: 'power2.out' })
+    .from('.track .dots circle', { opacity: 0, duration: .3, stagger: .07 }, .3)
+    .to('.track path.g', { strokeDashoffset: 0, duration: .8, stagger: .25, ease: 'power2.out' }, 1.5);
 }
 });
 </script>
