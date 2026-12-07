@@ -117,7 +117,8 @@ button { font: inherit; }
 .why h4, .foot h4 { margin-bottom: 8px; color: var(--ink-3); font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .why p { font-size: 14.5px; line-height: 1.95; }
 .why p + p { margin-top: 4px; }
-.tref { display: inline-flex; align-items: center; margin: 0 2px; padding: 1px 7px; border-radius: 6px; font: 600 12px/1.7 var(--mono); vertical-align: 2px; transition: background .15s, transform .12s ease-out; }
+.tref { display: inline-flex; align-items: baseline; gap: 5px; margin: 0 2px; padding: 1px 8px; border: 0; border-radius: 7px; font-size: 13.5px; font-weight: 600; line-height: 1.75; vertical-align: 1px; transition: background .15s, transform .12s ease-out; }
+.tref i { font: 600 11px/1 var(--mono); font-style: normal; opacity: .55; }
 .tref:active { transform: scale(.95); }
 .tref-q { color: oklch(.45 .1 255); background: oklch(.45 .1 255 / .1); }
 .tref-q:hover { background: oklch(.45 .1 255 / .18); }
@@ -440,6 +441,6 @@ if (window.gsap && window.ScrollTrigger && !reducedMotion) {
 }
 });
 </script>
-<script type="module" src="assets/hero-stage.js?v=4"></script>
+<script type="module" src="assets/hero-stage.js?v=6"></script>
 </body>
 </html>

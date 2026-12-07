@@ -35,7 +35,7 @@ const SCENES = [
     why: [
       '她的“嗯”前面，你连发了三条{q:7|怎么不回我|你的原话 · 周三 22:40}{q:8|是不是我哪里做得不好|你的原话 · 周三 23:05}。',
       '但她之后又主动找了你两次{q:10|刚下班好累呀|她的原话 · 周五 21:14}{q:11|你今天怎么样呀|她的原话 · 周五 21:16}——不是兴趣消失。',
-      '上轮同样的情形，你连发三条，她隔了两天才回{h:上轮}；她说过不喜欢被追问进度{p:偏好}。',
+      '上轮同样的情形，你连发三条，她隔了两天才回{h:上轮记录}；她说过不喜欢被追问进度{p:她的偏好}。',
     ],
     act: ['稳住', '先别发：<b>那条追问进度的话</b>。', '“感觉你最近有点忙，先忙你的。等你有空了再聊。”', '建议不替你发出去 · 由你决定'],
   },
@@ -60,8 +60,8 @@ const SCENES = [
     verdict: '她不是生气，是被你说中了在意的事。',
     why: [
       '你那句“难怪胖了”之前，她刚说过在减肥{q:5|没呢，在减肥，随便对付一口|她的原话 · 周二 21:14}。',
-      '她回“没事”之前停了 8 分钟{q:7|…|她的原话 · 周三 21:38}；你立刻解释“我开玩笑的”，她只回了一个“嗯”{q:9|我开玩笑的|你的原话 · 周三 21:41}。',
-      '但周五她主动告诉你周末要加班{q:11|最近项目上线，周末也要加班|她的原话 · 周五 20:40}——她在给台阶，不是冷战；她说过不喜欢被拿身材开玩笑{p:偏好}。',
+      '她回“没事”之前，先停了一下{q:7|…|她的原话 · 周三 21:38}；你立刻解释{q:9|我开玩笑的|你的原话 · 周三 21:41}，她只回了一个“嗯”。',
+      '但周五她主动开口{q:11|最近项目上线，周末也要加班|她的原话 · 周五 20:40}——她在给台阶，不是冷战；她说过不喜欢被拿身材开玩笑{p:她的偏好}。',
     ],
     act: ['修复', '先别发：<b>那句“我开玩笑的”</b>。', '“那天是我说话没过脑子，对不起。不该拿这个开玩笑。”', '道歉不解释 · 说完就停'],
   },
@@ -86,8 +86,8 @@ const SCENES = [
     verdict: '不是她冷淡，是这一轮你只给了话题，没给她能接的东西。',
     why: [
       '你发的三条都是封闭话题{q:3|今天地铁上有个大哥一直在打电话|你的原话 · 周二 19:40}{q:7|那你平时下班干嘛|你的原话 · 周三 21:00}——她只能回“哈哈”“还行”。',
-      '她的两次“哈哈”都出现在你给话题之后{q:4|哈哈|她的原话 · 周二 19:42}{q:10|哈哈|她的原话 · 周四 20:12}。',
-      '但周五她主动问你周末干嘛{q:11|你周末一般干嘛|她的原话 · 周五 21:20}——她在给你话题，接不接看你；她说过喜欢有具体细节的分享{p:偏好}。',
+      '她的两次{q:4|哈哈|她的原话 · 周二 19:42}{q:10|哈哈|她的原话 · 周四 20:12}都出现在你给话题之后。',
+      '但周五她主动问你{q:11|你周末一般干嘛|她的原话 · 周五 21:20}——她在给你话题，接不接看你；她说过喜欢有具体细节的分享{p:她的偏好}。',
     ],
     act: ['起伏', '先别发：<b>那句“你们公司最近怎么样”</b>。', '“我今天干了件挺傻的事——把洗面奶当牙膏刷了。”', '给一件具体的小事 · 别再提问'],
   },
@@ -96,10 +96,10 @@ const STAGES = [[1, '初识'], [4, '轻熟'], [9, '熟悉']];
 const ASKS = ['她现在什么态度？', '关系到哪个阶段？', '有没有窗口？'];
 const KEYS = ['a', 'b', 'c'];
 
-/* ── 引用标记：{q:原话|时间} → 可点气泡，{h:上轮}{p:偏好} → 历史/画像 ── */
-const whyHTML = (s) => s.replace(/\{q:(\d+)\|([^|}]+)\|([^}]+)\}/g, (_, i, q, m) => `<button class="tref tref-q" data-quote="${q}" data-meta="${m}">m${i}</button>`)
-  .replace(/\{h:([^}]+)\}/g, (_, t) => `<span class="tref tref-h">ref h:${t}</span>`)
-  .replace(/\{p:([^}]+)\}/g, (_, t) => `<span class="tref tref-p">ref p:${t}</span>`);
+/* ── 引用标记：{q:原话|时间} → 可点气泡，{h:上轮记录}{p:她的偏好} → 历史/画像 ── */
+const whyHTML = (s) => s.replace(/\{q:(\d+)\|([^|}]+)\|([^}]+)\}/g, (_, i, q, m) => `<button class="tref tref-q" data-quote="${q}" data-meta="m${i} · ${m}"><i>m${i}</i>${q}</button>`)
+  .replace(/\{h:([^}]+)\}/g, (_, t) => `<span class="tref tref-h">${t}</span>`)
+  .replace(/\{p:([^}]+)\}/g, (_, t) => `<span class="tref tref-p">${t}</span>`);
 
 const stage = $('#stage'), canvas = $('#stageCanvas'), cap = $('#stageCap');
 const askEl = $('#ask'), resultEl = $('#result'), scenesEl = $('#scenes'), liveEl = $('#live');
@@ -142,7 +142,7 @@ const S = { px: 0, py: 0, pz: 30, line: 0, burst: 0, warm: 0, dim: 1 };
 const view = { s: .5, v: .5, fw: .6, x0: X(5) - 1.3, x1: X(8) + 1.3 };
 let P = [], curve = null, line = null, burst = null, warm = null, nodes = [], dust = null;
 let labels = [], stageEls = [], bubs = [], pulse = null, ruler = null;
-const SEG = 240, RAD = 8, NP = 320;
+const SEG = 240, RAD = 8, NP = 320, HMIN = 3.4;
 let rect = { width: 1, height: 1 }, K = 1;
 const mobile = () => innerWidth <= 900;
 
@@ -150,7 +150,9 @@ function frame(o) {
   if (!camera) return;
   Object.assign(view, o);
   const th = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const W = (view.x1 - view.x0) / view.fw, d = W / (2 * th * camera.aspect), H = 2 * d * th;
+  const W = (view.x1 - view.x0) / view.fw;
+  // 纵向至少 HMIN 个世界单位（线的起伏 ±1.02 + 节点半径），否则宽矮舞台上相机被推太近，节点和粒子放大成巨块
+  const d = Math.max(W / (2 * th * camera.aspect), HMIN / (2 * th)), H = 2 * d * th;
   S.px = (view.x0 + view.x1) / 2 - (view.s - .5) * W;
   S.py = .05 + (view.v - .5) * H;
   S.pz = d;
@@ -178,7 +180,11 @@ function initThree() {
   const pg = new THREE.BufferGeometry();
   pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
   pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
-  dust = new THREE.Points(pg, new THREE.PointsMaterial({ size: .09, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: .7, depthWrite: false }));
+  const dc = document.createElement('canvas'); dc.width = dc.height = 32;
+  const dg = dc.getContext('2d'), grad = dg.createRadialGradient(16, 16, 0, 16, 16, 16);
+  grad.addColorStop(0, '#fff'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+  dg.fillStyle = grad; dg.fillRect(0, 0, 32, 32);
+  dust = new THREE.Points(pg, new THREE.PointsMaterial({ size: .09, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: .7, depthWrite: false, map: new THREE.CanvasTexture(dc) }));
   three.add(dust);
   dust.userData = { pp, pc, seeds };
 
@@ -237,7 +243,6 @@ function buildScene() {
     stage.appendChild(el);
     return el;
   });
-  bubs.forEach((b) => { b.el._w = b.el.offsetWidth; b.el._h = b.el.offsetHeight; });
   ruler = document.createElement('div');
   ruler.className = 'ruler';
   stage.appendChild(ruler);
@@ -255,6 +260,7 @@ function buildScene() {
     stage.appendChild(el);
     return { el, i, show: 1, up: k === 0 };
   });
+  bubs.forEach((b) => { b.el._w = b.el.offsetWidth; b.el._h = b.el.offsetHeight; });
   pulse = document.createElement('div');
   pulse.className = 'pulse';
   pulse.innerHTML = '<i></i>';
@@ -282,6 +288,7 @@ function place(el, w, dx, dy, sc) {
 // 气泡要完整落在舞台里：按自身尺寸夹住中心点
 function placeIn(el, w, dx, dy, sc) {
   proj.copy(w).project(camera);
+  if (!el._w) { el._w = el.offsetWidth; el._h = el.offsetHeight; } // 没量到就现场量，绝不让 NaN 进 transform
   const bw = el._w * sc / 2 + 8, bh = el._h * sc / 2 + 8;
   const cx = Math.max(bw, Math.min(rect.width - bw, (proj.x * .5 + .5) * rect.width + dx));
   const cy = Math.max(bh, Math.min(rect.height - bh, (-proj.y * .5 + .5) * rect.height + dy));
