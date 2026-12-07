@@ -276,6 +276,14 @@ function place(el, w, dx, dy, sc) {
   proj.copy(w).project(camera);
   el.style.transform = `translate(${(proj.x * .5 + .5) * rect.width + dx}px, ${(-proj.y * .5 + .5) * rect.height + dy}px) translate(-50%,-50%) scale(${sc})`;
 }
+// 气泡要完整落在舞台里：按自身尺寸夹住中心点
+function placeIn(el, w, dx, dy, sc) {
+  proj.copy(w).project(camera);
+  const bw = el.offsetWidth * sc / 2 + 8, bh = el.offsetHeight * sc / 2 + 8;
+  const cx = Math.max(bw, Math.min(rect.width - bw, (proj.x * .5 + .5) * rect.width + dx));
+  const cy = Math.max(bh, Math.min(rect.height - bh, (-proj.y * .5 + .5) * rect.height + dy));
+  el.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%) scale(${sc})`;
+}
 
 const clock = new THREE.Clock();
 function tick() {
@@ -328,7 +336,7 @@ function tick() {
   });
   bubs.forEach((b) => {
     b.el.style.opacity = b.show;
-    place(b.el, P[b.i], 0, b.up ? -52 * K : 52 * K, .72 + .28 * b.show);
+    placeIn(b.el, P[b.i], 0, b.up ? -46 : 46, .72 + .28 * b.show);
   });
   if (pulse) { place(pulse, P[scene.intro[1]], 0, 0, 1); pulse.style.opacity = bubOn; }
 
