@@ -239,7 +239,7 @@ function buildScene() {
   labels = r.map((x, i) => {
     const el = document.createElement('span');
     el.className = 'nl' + (x[0] === 'her' ? ' her' : '') + (i === N - 1 ? ' win' : '');
-    el.textContent = i === N - 1 ? '窗口' : 'm' + (i + 1);
+    el.textContent = i === N - 1 ? '窗口' : r[i][1];
     stage.appendChild(el);
     return el;
   });
@@ -316,10 +316,22 @@ function tick() {
     g.scale.setScalar(K * (.4 + .6 * r));
     g.userData.halo.material.opacity = r * .9 * o;
     g.userData.core.material.opacity = r * (i === N - 1 ? .95 : S.dim) * o;
-    const hide = scene.intro.includes(i) ? 1 - bubOn : 1;
-    labels[i].style.opacity = (r > .5 ? (i >= 5 ? 1 : .5) * S.dim : 0) * o * hide;
-    place(labels[i], P[i], 0, (scene.rounds[i][0] === 'her' ? 1 : -1) * 22 * K, 1);
   });
+  // 标签按重要性排（问题段 / 她回来那段 / 窗口优先），宽度撞上就隐藏，避免糊成一片
+  const key = (i) => (i >= scene.mark[0] && i <= scene.mark[1]) || (i >= scene.good[0] && i <= scene.good[1]) || i === N - 1;
+  const taken = [];
+  for (const i of [...Array(N).keys()].sort((a, b) => key(b) - key(a) || a - b)) {
+    const el = labels[i], w = el._w || (el._w = el.offsetWidth);
+    proj.copy(P[i]).project(camera);
+    const cx = (proj.x * .5 + .5) * rect.width, cy = (-proj.y * .5 + .5) * rect.height + (scene.rounds[i][0] === 'her' ? 1 : -1) * 22 * K;
+    const hide = scene.intro.includes(i) ? 1 - bubOn : 1;
+    const show = nodes[i].userData.reveal > .5 && inR(P[i].x) > .05 && hide > .5
+      && cx - w / 2 > 0 && cx + w / 2 < rect.width && cy - 11 > 0 && cy + 11 < rect.height
+      && taken.every(([l, r]) => cx + w / 2 < l - 8 || cx - w / 2 > r + 8);
+    el.style.opacity = show ? (i >= 5 ? 1 : .5) * S.dim : 0;
+    if (show) taken.push([cx - w / 2, cx + w / 2]);
+    place(el, P[i], 0, (scene.rounds[i][0] === 'her' ? 1 : -1) * 22 * K, 1);
+  }
 
   const { pp, pc, seeds } = dust.userData, X0 = X(0) - 2, XW = X(N - 1) + 2 - X0, tempAtX = curve.userData.tempAtX;
   for (let i = 0; i < NP; i++) {
@@ -335,7 +347,7 @@ function tick() {
 
   const rulerOn = S.line > .92 ? Math.max(0, Math.min(1, (X(0) + .7 - view.x0) / .7)) * .9 * S.dim : 0;
   proj.copy(P[0]).project(camera);
-  const x0 = (proj.x * .5 + .5) * rect.width, yR = (-proj.y * .5 + .5) * rect.height + 54 * K;
+  const x0 = (proj.x * .5 + .5) * rect.width, yR = Math.min(rect.height - 18 * K - 14, (-proj.y * .5 + .5) * rect.height + 54 * K);
   proj.copy(P[N - 1]).project(camera);
   ruler.style.opacity = rulerOn;
   ruler.style.width = Math.max(0, (proj.x * .5 + .5) * rect.width - x0) + 'px';
