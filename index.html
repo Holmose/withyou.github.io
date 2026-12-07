@@ -264,10 +264,10 @@ button { font: inherit; }
 @media (max-width: 900px) {
   .nav-links { display: none; }
   .hero { display: block; padding-top: 64px; }
-  .hero-stage { position: sticky; z-index: 4; top: 64px; order: 0; height: 40vh; background: var(--stage); box-shadow: 0 1px 0 var(--line); }
+  .hero-stage { position: relative; top: auto; order: 0; height: clamp(220px, 34vh, 340px); box-shadow: 0 1px 0 var(--line); }
   .hero-panel { padding: 20px 20px 60px; }
   .hero-panel > * { max-width: none; }
-  .stage-cap { top: 14px; right: 20px; left: 20px; max-width: none; text-align: center; font-size: 13px; }
+  .stage-cap { top: auto; bottom: 8px; left: 12px; right: auto; max-width: 54%; padding: 3px 9px; border-radius: 9px; background: oklch(.982 .005 95 / .9); text-align: left; font-size: 12px; line-height: 1.5; }
   .mobile-toggle { display: block; }
   .method-grid, .quick-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery-panel { width: min(430px, 58vw); }
@@ -507,6 +507,6 @@ if (window.gsap && window.ScrollTrigger && !reducedMotion) {
 }
 });
 </script>
-<script type="module" src="assets/hero-stage.js"></script>
+<script type="module" src="assets/hero-stage.js?v=3"></script>
 </body>
 </html>

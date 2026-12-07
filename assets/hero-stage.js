@@ -336,7 +336,8 @@ function tick() {
   });
   bubs.forEach((b) => {
     b.el.style.opacity = b.show;
-    placeIn(b.el, P[b.i], 0, b.up ? -46 : 46, .72 + .28 * b.show);
+    const off = Math.min(46, rect.height * .16);
+    placeIn(b.el, P[b.i], 0, b.up ? -off : off, .72 + .28 * b.show);
   });
   if (pulse) { place(pulse, P[scene.intro[1]], 0, 0, 1); pulse.style.opacity = bubOn; }
 
