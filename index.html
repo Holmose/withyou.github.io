@@ -31,102 +31,53 @@
 .eyebrow::before { width: 26px; height: 1px; content: ''; background: currentColor; }
 
 /* ── 首屏 ── */
-.hero { position: relative; display: grid; grid-template-columns: 44% 56%; align-items: start; }
-.hero-stage { position: sticky; top: 74px; order: 2; height: calc(100vh - 74px); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-.hero-stage::before { position: absolute; inset: 0; content: ''; pointer-events: none; background: radial-gradient(60% 46% at 55% 46%, rgba(229, 181, 103, .12), transparent 70%), radial-gradient(46% 40% at 72% 66%, rgba(74, 111, 178, .16), transparent 72%); }
-#stageCanvas { display: block; width: 100%; height: 100%; }
-.hero-panel { position: relative; z-index: 3; order: 1; padding: 108px 40px 76px max(48px, calc((100vw - 1200px) / 2 + 48px)); }
-.hero-panel > * { max-width: 500px; }
-.hero-brand h1 { margin-top: 18px; font-size: clamp(30px, 3.4vw, 44px); font-weight: 780; line-height: 1.14; letter-spacing: -.045em; text-wrap: balance; }
-.hero-brand h1 em, .ask-q em, .hero-fallback em { color: var(--gold-2); font-style: normal; }
-.hero-lead { margin-top: 14px; color: var(--ink-2); font-size: 15px; line-height: 1.85; }
-.hero-fallback, .hero-live { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-.judging .hero-panel { padding-top: 42px; }
-.judging .hero-brand { display: none; }
-.internal-note { margin: 0 0 18px; color: var(--ink-3); font: 600 11px/1.6 var(--mono); letter-spacing: .08em; }
+.hero { position: relative; display: flex; align-items: center; min-height: 100vh; padding: 112px 0 64px; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: clamp(32px, 6vw, 80px); }
+.hero-copy h1 { margin-top: 20px; font-size: clamp(40px, 5.6vw, 78px); font-weight: 800; line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
+.hero-copy h1 em { font-style: normal; color: var(--gold-2); background: linear-gradient(120deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-lead { max-width: 34em; margin-top: 22px; color: var(--ink-2); font-size: clamp(15px, 1.35vw, 18px); line-height: 1.85; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 32px; }
+.hero-link { padding: 6px 2px; border-bottom: 1px solid rgba(229, 181, 103, .45); color: var(--ink); font-size: 14px; transition: color .2s, border-color .2s; }
+.hero-link:hover { color: var(--gold-2); border-color: var(--gold-2); }
+.hero-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 46px; padding-top: 24px; border-top: 1px solid var(--line); list-style: none; }
+.hero-points li { display: grid; gap: 4px; }
+.hero-points b { font-size: 15px; font-weight: 720; letter-spacing: -.01em; color: var(--ink); }
+.hero-points span { color: var(--ink-3); font-size: 12px; line-height: 1.6; }
 
-/* 场景切换 */
-.scenes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.scene { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font-size: 12.5px; background: rgba(18, 22, 34, .5); transition: border-color .2s, color .2s, background .2s, box-shadow .2s; }
-.scene:hover { border-color: var(--gold); color: var(--ink); }
-.scene.on { border-color: transparent; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #14110a; font-weight: 700; box-shadow: 0 6px 18px rgba(229, 181, 103, .3); }
-
-/* 题目 / 选项 / 结果 */
-.ask-chat { display: grid; gap: 9px; margin-bottom: 18px; }
-.has-gl .ask-chat { display: none; }
-.ask-chat span { width: max-content; max-width: 100%; padding: 9px 15px; border-radius: 15px; font-size: 15px; line-height: 1.55; }
-.ask-chat .you { justify-self: end; color: #0d1019; background: linear-gradient(135deg, #f2efe6, #d9d4c4); }
-.ask-chat .her { border: 1px solid var(--line-2); background: var(--panel-2); }
-.ask-q { font-size: clamp(25px, 2.7vw, 36px); font-weight: 780; line-height: 1.22; letter-spacing: -.035em; text-wrap: balance; }
-.ask-sub { margin-top: 12px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
-.opts { display: grid; gap: 10px; margin-top: 20px; }
-.opt { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; padding: 13px 16px; text-align: left; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); backdrop-filter: blur(8px); transition: transform .14s ease-out, border-color .2s, background .2s, box-shadow .2s; }
-.opt:hover { border-color: rgba(229, 181, 103, .65); background: var(--panel-2); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
-.opt:active { transform: scale(.985); }
-.opt i { font: 600 12px/1.65 var(--mono); color: var(--gold); font-style: normal; }
-.opt b { display: block; font-size: 16px; font-weight: 720; color: var(--ink); }
-.opt span span { display: block; margin-top: 3px; color: var(--ink-2); font-size: 13px; line-height: 1.7; }
-.result > * + * { margin-top: 16px; }
-.verdict { padding: 15px 19px; border: 1px solid rgba(229, 181, 103, .34); border-radius: 16px; background: linear-gradient(135deg, rgba(229, 181, 103, .2), rgba(229, 181, 103, .06)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
-.verdict p { font-size: 19px; font-weight: 740; line-height: 1.5; letter-spacing: -.02em; text-wrap: balance; }
-.echo { padding: 2px 0 2px 15px; border-left: 2px solid var(--gold-2); font-family: var(--serif); font-size: 16px; line-height: 1.85; color: var(--ink); text-wrap: balance; }
-.echo small { display: block; margin-bottom: 5px; font: 600 11px/1.4 var(--mono); letter-spacing: .12em; color: var(--gold); }
-.why h4, .foot h4 { margin-bottom: 8px; color: var(--ink-3); font: 600 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-.why p { font-size: 14.5px; line-height: 1.95; color: var(--ink-2); }
-.why p + p { margin-top: 5px; }
-.tref { display: inline-flex; align-items: baseline; gap: 5px; margin: 0 2px; padding: 1px 8px; border: 0; border-radius: 7px; font-size: 13.5px; font-weight: 600; line-height: 1.75; vertical-align: 1px; transition: background .15s, transform .12s ease-out; }
-.tref i { font: 600 11px/1 var(--mono); font-style: normal; opacity: .55; }
-.tref:active { transform: scale(.95); }
-.tref-q { color: var(--blue); background: rgba(143, 180, 232, .14); }
-.tref-q:hover { background: rgba(143, 180, 232, .24); }
-.tref-p { color: var(--violet); background: rgba(195, 166, 240, .14); }
-.tref-h { color: var(--gold-2); background: rgba(229, 181, 103, .14); }
-.foot { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; padding-top: 16px; border-top: 1px solid var(--line); }
-.act { font-size: 24px; font-weight: 780; letter-spacing: -.03em; color: var(--gold-2); }
-.act-note { margin-top: 6px; max-width: 190px; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
-.act-note b { color: var(--cinnabar); font-weight: 650; }
-.reply { padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(242, 239, 230, .05); }
-.reply blockquote { font-family: var(--serif); font-size: 15.5px; line-height: 1.7; color: var(--ink); text-wrap: balance; }
-.reply small { display: block; margin-top: 7px; font-size: 11.5px; color: var(--ink-3); }
-.asks { display: grid; gap: 5px; padding: 14px 17px; border: 1px solid var(--line); border-radius: 16px; background: rgba(18, 22, 34, .5); list-style: none; counter-reset: q; }
-.asks li { display: grid; grid-template-columns: 24px 1fr; font-size: 14.5px; line-height: 1.75; color: var(--ink-2); }
-.asks li::before { counter-increment: q; content: counter(q); font: 600 12px/1.95 var(--mono); color: var(--gold); }
-.again { padding: 10px 20px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); font-size: 13px; transition: border-color .2s, color .2s, background .2s; }
-.again:hover { border-color: var(--gold); color: var(--gold-2); background: rgba(229, 181, 103, .08); }
-
-/* 舞台 DOM 层 */
-.stage-cap { position: absolute; z-index: 3; top: 28px; right: 48px; max-width: 300px; text-align: right; font-family: var(--serif); font-size: 15px; line-height: 1.8; color: var(--ink-2); }
-.nl, .stg, .bub, .pulse, .ruler { position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; will-change: transform, opacity; }
-.nl { padding: 2px 7px; border: 1px solid rgba(242, 239, 230, .1); border-radius: 7px; background: rgba(8, 10, 16, .82); color: var(--ink-2); font-size: 11.5px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
-.nl.her { color: var(--ink); }
-.nl.win { color: var(--gold-2); border-color: rgba(229, 181, 103, .4); }
-.stg { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(8, 10, 16, .84); font-size: 11px; color: var(--ink-2); white-space: nowrap; }
-.ruler { height: 1px; background: linear-gradient(90deg, rgba(242, 239, 230, .2), rgba(229, 181, 103, .5)); transform-origin: 0 50%; }
-.bub { max-width: 220px; padding: 10px 14px; border-radius: 15px; font-size: 16px; line-height: 1.55; box-shadow: 0 18px 44px rgba(0, 0, 0, .6); }
-.bub small { display: block; margin-bottom: 4px; font: 600 10px/1 var(--mono); letter-spacing: .1em; color: var(--ink-3); }
-.bub.you { color: #0d1019; background: linear-gradient(135deg, #f2efe6, #d9d4c4); }
-.bub.you small { color: rgba(13, 16, 25, .55); }
-.bub.her { border: 1px solid var(--line-2); background: rgba(18, 22, 34, .95); color: var(--ink); }
-.bub::after { position: absolute; left: 50%; width: 1px; height: 26px; content: ''; background: var(--gold); opacity: .45; }
-.bub.you::after { top: 100%; }
-.bub.her::after { bottom: 100%; }
-.pulse { width: 34px; height: 34px; border: 1px solid var(--gold-2); border-radius: 50%; }
-.pulse i { position: absolute; inset: -1px; border: inherit; border-radius: 50%; animation: pulse 2.2s ease-out infinite; }
-@keyframes pulse { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
-.strip { position: absolute; inset: auto 8% 18%; display: none; }
-.no-gl .strip { display: block; }
-.no-gl .stage-cap { display: none; }
-.no-gl #stageCanvas { display: none; }
-.strip ol { display: flex; justify-content: space-between; align-items: center; padding: 0; list-style: none; }
-.strip li { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
-.strip li.you { background: none; border: 2px solid var(--gold); }
-.strip li.mark { background: var(--cinnabar); border-color: var(--cinnabar); }
-.strip li.good { background: var(--gold-2); border-color: var(--gold-2); }
-.strip p { margin-top: 14px; color: var(--ink-2); font-size: 12px; text-align: center; }
-.pop { position: absolute; z-index: 40; width: 290px; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 14px; background: #151a28; box-shadow: 0 28px 70px rgba(0, 0, 0, .65); }
-.pop[hidden] { display: none; }
-.pop-text { font-size: 16px; line-height: 1.75; color: var(--ink); }
-.pop-meta { margin-top: 8px; color: var(--ink-3); font: 600 11px/1 var(--mono); letter-spacing: .1em; }
+/* 首屏右侧：真实案例卡，照搬「先判一次」原型的推进太快场景，静态一眼看懂 */
+.hero-card { position: relative; overflow: hidden; margin: 0; padding: clamp(18px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(160deg, rgba(24, 29, 44, .8), rgba(11, 14, 23, .62)); box-shadow: 0 36px 100px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.hero-card::before { position: absolute; inset: -30% -10% auto auto; width: 65%; height: 150%; content: ''; pointer-events: none; background: radial-gradient(closest-side, rgba(229, 181, 103, .14), transparent 72%); }
+.hc-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hc-pill { padding: 4px 11px; border: 1px solid rgba(229, 181, 103, .42); border-radius: 999px; color: var(--gold-2); font: 600 10.5px/1.6 var(--mono); letter-spacing: .12em; }
+.hc-meta { color: var(--ink-3); font: 500 11px/1.6 var(--mono); letter-spacing: .06em; }
+.hc-timeline { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(8, 10, 16, .42); }
+.hc-timeline::before { position: absolute; left: 14px; right: 14px; top: 50%; height: 1px; content: ''; background: linear-gradient(90deg, rgba(242, 239, 230, .16), rgba(242, 239, 230, .08)); }
+.hc-dot { position: relative; width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--ink); }
+.hc-dot.you { background: transparent; border: 1.5px solid var(--gold); }
+.hc-dot.mark { background: var(--cinnabar); box-shadow: 0 0 0 3px rgba(229, 107, 85, .2); }
+.hc-dot.good { background: var(--gold-2); box-shadow: 0 0 10px rgba(255, 217, 138, .8); }
+.hc-dot.pending { background: transparent; border: 1.5px dashed rgba(242, 239, 230, .4); }
+.hc-cap { position: relative; margin-top: 9px; color: var(--ink-3); font-size: 11.5px; line-height: 1.65; }
+.hc-chat { position: relative; display: grid; gap: 7px; margin-top: 16px; }
+.hc-bub { width: max-content; max-width: 86%; padding: 8px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; }
+.hc-bub small { display: block; margin-bottom: 3px; font: 600 9.5px/1.2 var(--mono); letter-spacing: .06em; color: var(--ink-3); }
+.hc-bub.her { border: 1px solid var(--line-2); background: rgba(13, 16, 25, .82); color: var(--ink); }
+.hc-bub.you { justify-self: end; color: #14110a; background: linear-gradient(135deg, #f2efe6, #d9d4c4); }
+.hc-bub.you small { color: rgba(13, 16, 25, .55); }
+.hc-verdict { position: relative; margin-top: 16px; padding: 13px 16px; border: 1px solid rgba(229, 181, 103, .34); border-radius: 15px; background: linear-gradient(135deg, rgba(229, 181, 103, .2), rgba(229, 181, 103, .06)); }
+.hc-verdict span, .hc-reply small, .hc-act span { display: block; margin-bottom: 5px; color: var(--gold); font: 600 10px/1.4 var(--mono); letter-spacing: .14em; }
+.hc-verdict b { font-size: clamp(16px, 1.4vw, 19px); font-weight: 740; line-height: 1.5; letter-spacing: -.02em; text-wrap: balance; }
+.hc-tags { position: relative; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.hc-tags i { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font: 600 10.5px/1.5 var(--mono); font-style: normal; letter-spacing: .03em; }
+.hc-foot { position: relative; display: grid; grid-template-columns: minmax(0, .58fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); }
+.hc-act b { display: block; color: var(--gold-2); font-size: 21px; font-weight: 780; letter-spacing: -.02em; line-height: 1.2; }
+.hc-act p { margin-top: 5px; color: var(--ink-2); font-size: 11.5px; line-height: 1.6; }
+.hc-act p b { display: inline; color: var(--cinnabar); font-size: inherit; font-weight: 650; letter-spacing: 0; }
+.hc-reply { padding: 11px 14px; border-left: 2px solid var(--gold-2); border-radius: 0 12px 12px 0; background: rgba(242, 239, 230, .05); }
+.hc-reply blockquote { font-family: var(--serif); font-size: 14.5px; line-height: 1.65; color: var(--ink); }
+@media (max-width: 620px) {
+  .hc-foot { grid-template-columns: 1fr; gap: 12px; }
+}
 
 /* ── 正文分段 ── */
 .section { position: relative; padding: 132px 0; }
@@ -136,13 +87,7 @@
 .section-heading p { max-width: 550px; margin-top: 19px; color: var(--ink-2); font-size: 16px; line-height: 1.9; }
 .tint-section { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .022) 55%, transparent); }
 .tint-section::before { position: absolute; inset: 0; content: ''; opacity: .55; pointer-events: none; background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 64px, linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/64px 100%; mask-image: linear-gradient(to bottom, #000, transparent 76%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 76%); }
-.things, .gate, .track {
-  position: relative; z-index: 1; overflow: hidden;
-  padding: clamp(22px, 3.6vw, 44px);
-  border: 1px solid var(--line); border-radius: 26px;
-  background: linear-gradient(160deg, rgba(24, 29, 44, .78), rgba(11, 14, 23, .56));
-  box-shadow: 0 30px 90px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
-}
+.things, .gate, .track { position: relative; z-index: 1; overflow: hidden; padding: clamp(22px, 3.6vw, 44px); border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(160deg, rgba(24, 29, 44, .78), rgba(11, 14, 23, .56)); box-shadow: 0 30px 90px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06); }
 .things::before, .gate::before, .track::before { position: absolute; inset: -40% -10% auto auto; width: 60%; height: 140%; content: ''; pointer-events: none; background: radial-gradient(closest-side, rgba(229, 181, 103, .13), transparent 72%); }
 .things { display: grid; grid-template-columns: 1fr max-content; gap: 22px; align-items: center; }
 .things svg, .gate svg, .track svg { position: relative; display: block; width: 100%; height: auto; }
@@ -187,14 +132,17 @@
 .reveal { opacity: 0; transform: translateY(35px); }
 
 @media (max-width: 900px) {
-  .hero { display: block; padding-top: 64px; }
-  .hero-stage { position: relative; top: auto; order: 0; height: clamp(240px, 36vh, 360px); box-shadow: 0 1px 0 var(--line); }
-  .hero-panel { padding: 22px 20px 60px; }
-  .hero-panel > * { max-width: none; }
-  .stage-cap { top: auto; bottom: 8px; left: 12px; right: auto; max-width: 54%; padding: 3px 9px; border-radius: 9px; background: rgba(8, 10, 16, .86); text-align: left; font-size: 12px; line-height: 1.5; }
+  .hero { min-height: 0; padding: 108px 0 56px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 38px; }
+  .hero-card { order: 2; }
 }
 @media (max-width: 620px) {
+  .hero-copy h1 { font-size: 40px; }
   .button-primary { width: 100%; }
+  .hero-actions { gap: 14px; }
+  .hero-link { width: 100%; text-align: center; border: 0; }
+  .hero-points { grid-template-columns: 1fr; gap: 14px; }
+  .hero-points li { grid-template-columns: auto 1fr; align-items: baseline; gap: 10px; }
   .faq-grid { grid-template-columns: 1fr; }
   .section { padding: 88px 0; }
   .section-heading { margin-bottom: 36px; }
@@ -204,18 +152,16 @@
   .things-labels { display: flex; flex-wrap: wrap; gap: 8px; }
   .things-labels li { padding: 4px 12px; border-left: 0; border: 1px solid rgba(229, 181, 103, .35); border-radius: 999px; font-size: 15px; }
   .cta-orbit { width: 380px; height: 380px; margin: -190px 0 0 -190px; }
-  .foot { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pulse i { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .navbar.scrolled, .mobile-menu, .opt { background: var(--bg-2); backdrop-filter: none; }
+  .navbar.scrolled, .mobile-menu, .hero-card, .faq, .faq-all > summary { background: var(--bg-2); backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
   .navbar.scrolled { background: var(--bg); box-shadow: 0 1px 0 var(--line-2); }
-  .opt, .faq, .faq-all > summary { background: var(--panel-solid); }
+  .faq, .faq-all > summary, .hero-card { background: var(--panel-solid); }
 }
 </style>
 </head>
@@ -223,7 +169,7 @@
 <canvas id="bgCanvas" aria-hidden="true"></canvas>
 <header class="navbar" id="navbar">
   <div class="container nav-inner">
-    <a class="brand" href="#top"><img class="brand-mark" src="assets/logo-mark-light.svg" alt="WithYou 北斗星盘标志" width="30" height="30"><span>WithYou</span></a>
+    <a class="brand" href="#top"><img class="brand-mark" src="assets/logo-mark-light.svg" alt="WithYou 北斗星盘标志" width="34" height="34"><span>WithYou</span></a>
     <nav class="nav-links" aria-label="主导航">
       <a href="#principle">三件事</a>
       <a href="#method">怎么判断</a>
@@ -246,34 +192,43 @@
 </header>
 <main id="top">
   <section class="hero" id="hero">
-    <div class="hero-stage" id="stage">
-      <canvas id="stageCanvas" aria-hidden="true"></canvas>
-      <div class="strip" id="strip" aria-hidden="true"></div>
-      <p class="stage-cap" id="stageCap" aria-live="polite"></p>
-    </div>
-    <div class="hero-panel">
-      <div class="hero-brand">
+    <div class="container hero-inner">
+      <div class="hero-copy">
         <div class="eyebrow">先判断，再说话</div>
-        <h1>聊天不是<em>话术</em>，是<em>三件事</em>的练习</h1>
-        <p class="hero-lead">把展示、表达、修复练成本能。下面这一题，你也可以先判一次。</p>
+        <h1>先看懂关系，<br>再说<em>下一句</em>。</h1>
+        <p class="hero-lead">聊天不是话术，是展示、表达、修复三件事的练习。WithYou 先帮你看清她的态度、你们到了哪一步、有没有窗口，再给你能直接发的下一句。</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">开始分析聊天 <span>↗</span></a>
+          <a class="hero-link" href="#principle">看看怎么判断 ↓</a>
+        </div>
+        <ul class="hero-points">
+          <li><b>先判断</b><span>态度 · 阶段 · 窗口</span></li>
+          <li><b>再回复</b><span>给依据和参考回复</span></li>
+          <li><b>不丢进度</b><span>换对话也接得上来路</span></li>
+        </ul>
       </div>
-
-      <div class="hero-fallback" id="fallback">
-        <div class="ask-chat"><span class="you">在干嘛呀</span><span class="her">嗯嗯</span></div>
-        <h2 class="ask-q">她说“<em>嗯嗯</em>”。此刻你会怎么做？</h2>
-        <p class="ask-sub">示例：她最近三次回复都在 6 字以内，但每一次都是她先开口。</p>
-        <div class="verdict"><p>不是她冷淡，是这一轮你推进太快。</p></div>
-        <div class="why"><h4>依据</h4><p>她的“嗯”前面，你连发了三条：怎么不回我 / 是不是我哪里做得不好。</p><p>但她之后又主动找了你两次：刚下班好累呀 / 你今天怎么样呀——不是兴趣消失。</p></div>
-        <div class="foot"><div><h4>这一轮</h4><div class="act">稳住</div><p class="act-note">先别发：<b>那条追问进度的话</b>。</p></div><div><h4>参考回复</h4><div class="reply"><blockquote>“感觉你最近有点忙，先忙你的。等你有空了再聊。”</blockquote></div></div></div>
-        <ol class="asks"><li>她现在什么态度？</li><li>关系到哪个阶段？</li><li>有没有窗口？</li></ol>
-      </div>
-
-      <div class="hero-live" id="live" hidden>
-        <div class="scenes" id="scenes" role="tablist" aria-label="示例场景"></div>
-        <p class="internal-note">示例 · 内容为真实产品字段 · 产品系统仅限内部使用</p>
-        <div class="ask" id="ask"></div>
-        <div class="result" id="result" hidden></div>
-      </div>
+      <figure class="hero-card" aria-label="真实示例：不是她冷淡，是这一轮你推进太快">
+        <div class="hc-head">
+          <span class="hc-pill">真实示例 · 先判一次</span>
+          <span class="hc-meta">推进太快 · 温度 中</span>
+        </div>
+        <div class="hc-timeline" aria-hidden="true">
+          <i class="hc-dot her"></i><i class="hc-dot you"></i><i class="hc-dot her"></i><i class="hc-dot you"></i><i class="hc-dot her"></i><i class="hc-dot you"></i><i class="hc-dot mark"></i><i class="hc-dot mark"></i><i class="hc-dot her"></i><i class="hc-dot good"></i><i class="hc-dot good"></i><i class="hc-dot pending"></i>
+        </div>
+        <figcaption class="hc-cap">把这一句放回整段关系：周三你连发三条，周五她又主动找了你两次。</figcaption>
+        <div class="hc-chat">
+          <span class="hc-bub you"><small>你的原话 · 周三 22:40</small>怎么不回我</span>
+          <span class="hc-bub you"><small>你的原话 · 周三 23:05</small>是不是我哪里做得不好</span>
+          <span class="hc-bub her"><small>她的原话 · 周四 22:40</small>嗯嗯</span>
+          <span class="hc-bub her"><small>她的原话 · 周五 21:16</small>你今天怎么样呀</span>
+        </div>
+        <div class="hc-verdict"><span>判断</span><b>不是她冷淡，是这一轮你推进太快。</b></div>
+        <div class="hc-tags"><i>态度 · 稳</i><i>阶段 · 熟悉</i><i>窗口 · 小</i></div>
+        <div class="hc-foot">
+          <div class="hc-act"><span>这一轮</span><b>稳住</b><p>先别发：<b>那条追问进度的话</b>。</p></div>
+          <div class="hc-reply"><small>参考回复</small><blockquote>“感觉你最近有点忙，先忙你的。等你有空了再聊。”</blockquote></div>
+        </div>
+      </figure>
     </div>
   </section>
   <section class="section tint-section" id="principle">
@@ -362,7 +317,6 @@
   </section>
 </main>
 <footer class="footer"><div class="container footer-inner"><span class="footer-brand-mini"><img src="assets/logo-mark-light.svg" alt="" width="22" height="22">© 2026 WithYou · 产品系统仅限内部使用</span><div class="footer-links"><a href="help.html">使用帮助</a><a href="mailto:holmose@qq.com">holmose@qq.com</a><a href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">进入产品 ↗</a></div></div></footer>
-<div class="pop" id="pop" hidden><div class="pop-text"></div><div class="pop-meta"></div></div>
 <script defer src="assets/vendor/gsap.min.js"></script>
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script>
@@ -407,6 +361,5 @@ if (window.gsap && window.ScrollTrigger && !reducedMotion) {
 });
 </script>
 <script type="module" src="assets/ambient.js"></script>
-<script type="module" src="assets/hero-stage.js?v=9"></script>
 </body>
 </html>
