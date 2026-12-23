@@ -5,7 +5,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 const $ = (s) => document.querySelector(s);
-const INK = 0x1a2230, INK2 = 0x505866, GOLD = 0x875814, GLINT = 0xe0b861, CINNABAR = 0xbd432f, PAPER = 0xfaf9f5;
+const INK = 0xf2efe6, INK2 = 0x8a94ab, GOLD = 0xe5b567, GLINT = 0xffd98a, CINNABAR = 0xe56b55, PAPER = 0x0b0d14;
 const N = 12, MID = (N - 1) / 2;
 const X = (i) => (i - MID) * 1.9;
 const Y = (t) => (t - .45) * 6;

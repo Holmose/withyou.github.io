@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- 北斗星盘 · 深底形态（docs/brand/logo-beidou.md）：主星 #F4F1E8 / 金 #E5B567 -->
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#F4F1E8" stroke-width="4"/>
+  <circle cx="64" cy="64" r="37.5" fill="none" stroke="#E5B567" stroke-width="1.4" opacity=".55"/>
+  <path d="M40 66 L56 78 L72 76 L72 58 L84 44 L96 36" fill="none" stroke="#F4F1E8" stroke-width="2" opacity=".6"/>
+  <circle cx="40" cy="66" r="3.8" fill="#F4F1E8"/>
+  <circle cx="56" cy="78" r="3.8" fill="#F4F1E8"/>
+  <circle cx="72" cy="76" r="3.8" fill="#F4F1E8"/>
+  <circle cx="72" cy="58" r="4.6" fill="#F4F1E8"/>
+  <circle cx="84" cy="44" r="3.8" fill="#F4F1E8"/>
+  <circle cx="96" cy="36" r="3.4" fill="#E5B567"/>
+  <circle cx="106" cy="86" r="1.5" fill="#F4F1E8" opacity=".5"/>
+  <circle cx="30" cy="42" r="1.5" fill="#F4F1E8" opacity=".5"/>
+</svg>
