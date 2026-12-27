@@ -121,6 +121,30 @@
     });
   });
 
+  /* 首屏完成后再加载 Three.js 星图；未加载前显示静态 SVG 版本 */
+  const orbitStage = document.getElementById("orbStage");
+  if (orbitStage && !orbitStage.dataset.orbitLoaded) {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const shouldSkip = reduce || (conn && conn.saveData);
+    if (!shouldSkip) {
+      const loadOrbit = () => {
+        if (orbitStage.dataset.orbitLoaded) return;
+        orbitStage.dataset.orbitLoaded = "1";
+        import("./withyou-orbit.js").catch(() => {});
+      };
+      const scheduleOrbit = () => {
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(loadOrbit, { timeout: 1500 });
+        } else {
+          window.setTimeout(loadOrbit, 500);
+        }
+      };
+      if (document.readyState === "complete") scheduleOrbit();
+      else window.addEventListener("load", scheduleOrbit, { once: true });
+    }
+  }
+
   /* reveal on scroll：仅支持 IO 且未要求减弱动效时启用 */
   const revealItems = Array.from(document.querySelectorAll(".reveal"));
   if (revealItems.length) {
