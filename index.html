@@ -3,350 +3,334 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WithYou · 系统化带练辅助｜先看懂关系，再说下一句</title>
-<meta name="description" content="WithYou 是系统化带练辅助：陪你把展示自己、表达感受、修复破坏关系的行为三件基础动作练成本能。不止分析这一句，更看得见整体节奏。">
-<meta name="theme-color" content="#080A10">
-<link rel="icon" href="/assets/logo-mark-light.svg" type="image/svg+xml">
+<title>WithYou · 关系研究智能体｜先研究关系，再决定下一句</title>
+<meta name="description" content="WithYou 是一个关系研究智能体：把聊天材料、时间线和长期记忆放在一起，帮你看清关系进程、判断这句话该怎么理解，并给出可以直接使用的回复。">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="canonical" href="https://www.withyou.net.cn/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WithYou">
-<meta property="og:title" content="WithYou · 系统化带练辅助｜先看懂关系，再说下一句">
-<meta property="og:description" content="WithYou 是系统化带练辅助：陪你把展示自己、表达感受、修复破坏关系的行为三件基础动作练成本能。不止分析这一句，更看得见整体节奏。">
+<meta property="og:title" content="WithYou · 关系研究智能体">
+<meta property="og:description" content="先研究关系，再决定下一句。看清关系进程，再给能直接用的回复。">
 <meta property="og:url" content="https://www.withyou.net.cn/">
 <meta property="og:image" content="https://www.withyou.net.cn/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WithYou · 系统化带练辅助">
-<meta name="twitter:description" content="先看懂关系，再说下一句。陪你把展示、表达、修复三件基础动作练成本能。">
+<meta name="twitter:title" content="WithYou · 关系研究智能体">
+<meta name="twitter:description" content="先研究关系，再决定下一句。">
 <meta name="twitter:image" content="https://www.withyou.net.cn/assets/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"WithYou","url":"https://www.withyou.net.cn/","logo":"https://www.withyou.net.cn/assets/logo-128.png","description":"系统化带练辅助：陪你把展示自己、表达感受、修复破坏关系的行为三件基础动作练成本能"},{"@type":"WebSite","name":"WithYou","url":"https://www.withyou.net.cn/","inLanguage":"zh-CN"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"WithYou","url":"https://www.withyou.net.cn/","logo":"https://www.withyou.net.cn/assets/logo-128.png","description":"关系研究智能体：证据、判断、关系进程与可执行回复"},{"@type":"WebSite","name":"WithYou","url":"https://www.withyou.net.cn/","inLanguage":"zh-CN"}]}</script>
 <link rel="stylesheet" href="assets/fonts/harmonyos/index.css">
 <link rel="stylesheet" href="assets/fonts/jetbrains/jetbrains-mono.css">
-<link rel="stylesheet" href="assets/site.css">
-<style>
-.eyebrow { display: flex; align-items: center; gap: 10px; color: var(--gold); font: 600 11px/1 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
-.eyebrow::before { width: 26px; height: 1px; content: ''; background: currentColor; }
-
-/* ── 首屏 ── */
-.hero { position: relative; display: flex; align-items: center; min-height: 100vh; padding: 112px 0 64px; }
-.hero-inner { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: clamp(32px, 6vw, 80px); }
-.hero-copy h1 { margin-top: 20px; font-size: clamp(40px, 5.6vw, 78px); font-weight: 800; line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
-.hero-copy h1 em { font-style: normal; color: var(--gold-2); background: linear-gradient(120deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.hero-lead { max-width: 34em; margin-top: 22px; color: var(--ink-2); font-size: clamp(15px, 1.35vw, 18px); line-height: 1.85; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 32px; }
-.hero-link { padding: 6px 2px; border-bottom: 1px solid rgba(229, 181, 103, .45); color: var(--ink); font-size: 14px; transition: color .2s, border-color .2s; }
-.hero-link:hover { color: var(--gold-2); border-color: var(--gold-2); }
-.hero-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 46px; padding-top: 24px; border-top: 1px solid var(--line); list-style: none; }
-.hero-points li { display: grid; gap: 4px; }
-.hero-points b { font-size: 15px; font-weight: 720; letter-spacing: -.01em; color: var(--ink); }
-.hero-points span { color: var(--ink-3); font-size: 12px; line-height: 1.6; }
-
-/* 首屏右侧：真实案例卡，照搬「先判一次」原型的推进太快场景，静态一眼看懂 */
-.hero-card { position: relative; overflow: hidden; margin: 0; padding: clamp(18px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(160deg, rgba(24, 29, 44, .8), rgba(11, 14, 23, .62)); box-shadow: 0 36px 100px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.hero-card::before { position: absolute; inset: -30% -10% auto auto; width: 65%; height: 150%; content: ''; pointer-events: none; background: radial-gradient(closest-side, rgba(229, 181, 103, .14), transparent 72%); }
-.hc-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.hc-pill { padding: 4px 11px; border: 1px solid rgba(229, 181, 103, .42); border-radius: 999px; color: var(--gold-2); font: 600 10.5px/1.6 var(--mono); letter-spacing: .12em; }
-.hc-meta { color: var(--ink-3); font: 500 11px/1.6 var(--mono); letter-spacing: .06em; }
-.hc-timeline { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(8, 10, 16, .42); }
-.hc-timeline::before { position: absolute; left: 14px; right: 14px; top: 50%; height: 1px; content: ''; background: linear-gradient(90deg, rgba(242, 239, 230, .16), rgba(242, 239, 230, .08)); }
-.hc-dot { position: relative; width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--ink); }
-.hc-dot.you { background: transparent; border: 1.5px solid var(--gold); }
-.hc-dot.mark { background: var(--cinnabar); box-shadow: 0 0 0 3px rgba(229, 107, 85, .2); }
-.hc-dot.good { background: var(--gold-2); box-shadow: 0 0 10px rgba(255, 217, 138, .8); }
-.hc-dot.pending { background: transparent; border: 1.5px dashed rgba(242, 239, 230, .4); }
-.hc-cap { position: relative; margin-top: 9px; color: var(--ink-3); font-size: 11.5px; line-height: 1.65; }
-.hc-chat { position: relative; display: grid; gap: 7px; margin-top: 16px; }
-.hc-bub { width: max-content; max-width: 86%; padding: 8px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; }
-.hc-bub small { display: block; margin-bottom: 3px; font: 600 9.5px/1.2 var(--mono); letter-spacing: .06em; color: var(--ink-3); }
-.hc-bub.her { border: 1px solid var(--line-2); background: rgba(13, 16, 25, .82); color: var(--ink); }
-.hc-bub.you { justify-self: end; color: #14110a; background: linear-gradient(135deg, #f2efe6, #d9d4c4); }
-.hc-bub.you small { color: rgba(13, 16, 25, .55); }
-.hc-verdict { position: relative; margin-top: 16px; padding: 13px 16px; border: 1px solid rgba(229, 181, 103, .34); border-radius: 15px; background: linear-gradient(135deg, rgba(229, 181, 103, .2), rgba(229, 181, 103, .06)); }
-.hc-verdict span, .hc-reply small, .hc-act span { display: block; margin-bottom: 5px; color: var(--gold); font: 600 10px/1.4 var(--mono); letter-spacing: .14em; }
-.hc-verdict b { font-size: clamp(16px, 1.4vw, 19px); font-weight: 740; line-height: 1.5; letter-spacing: -.02em; text-wrap: balance; }
-.hc-tags { position: relative; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-.hc-tags i { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font: 600 10.5px/1.5 var(--mono); font-style: normal; letter-spacing: .03em; }
-.hc-foot { position: relative; display: grid; grid-template-columns: minmax(0, .58fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); }
-.hc-act b { display: block; color: var(--gold-2); font-size: 21px; font-weight: 780; letter-spacing: -.02em; line-height: 1.2; }
-.hc-act p { margin-top: 5px; color: var(--ink-2); font-size: 11.5px; line-height: 1.6; }
-.hc-act p b { display: inline; color: var(--cinnabar); font-size: inherit; font-weight: 650; letter-spacing: 0; }
-.hc-reply { padding: 11px 14px; border-left: 2px solid var(--gold-2); border-radius: 0 12px 12px 0; background: rgba(242, 239, 230, .05); }
-.hc-reply blockquote { font-family: var(--serif); font-size: 14.5px; line-height: 1.65; color: var(--ink); }
-@media (max-width: 620px) {
-  .hc-foot { grid-template-columns: 1fr; gap: 12px; }
-}
-
-/* ── 正文分段 ── */
-.section { position: relative; padding: 132px 0; }
-.section-heading { max-width: 700px; margin-bottom: 56px; }
-.section-heading h2 { margin-top: 21px; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.06em; text-wrap: balance; }
-.section-heading h2 em { font-style: normal; color: var(--gold-2); background: linear-gradient(120deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.section-heading p { max-width: 550px; margin-top: 19px; color: var(--ink-2); font-size: 16px; line-height: 1.9; }
-.tint-section { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .022) 55%, transparent); }
-.tint-section::before { position: absolute; inset: 0; content: ''; opacity: .55; pointer-events: none; background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 64px, linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/64px 100%; mask-image: linear-gradient(to bottom, #000, transparent 76%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 76%); }
-.things, .gate, .track { position: relative; z-index: 1; overflow: hidden; padding: clamp(22px, 3.6vw, 44px); border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(160deg, rgba(24, 29, 44, .78), rgba(11, 14, 23, .56)); box-shadow: 0 30px 90px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06); }
-.things::before, .gate::before, .track::before { position: absolute; inset: -40% -10% auto auto; width: 60%; height: 140%; content: ''; pointer-events: none; background: radial-gradient(closest-side, rgba(229, 181, 103, .13), transparent 72%); }
-.things { display: grid; grid-template-columns: 1fr max-content; gap: 22px; align-items: center; }
-.things svg, .gate svg, .track svg { position: relative; display: block; width: 100%; height: auto; }
-.things path, .gate path, .track path { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 0 4px rgba(242, 239, 230, .18)); }
-.things path.thin { stroke-width: 2; opacity: .8; }
-.things path.g, .gate path.g, .track path.g { stroke: var(--gold); filter: drop-shadow(0 0 9px rgba(229, 181, 103, .5)); }
-.things .dot, .gate .dot { fill: var(--ink); }
-.things .ring { fill: var(--panel-solid); stroke: var(--gold); stroke-width: 3.5; filter: drop-shadow(0 0 10px rgba(229, 181, 103, .55)); }
-.things-labels { display: grid; grid-template-rows: repeat(3, 1fr); gap: 2px; list-style: none; align-self: stretch; }
-.things-labels li { display: flex; align-items: center; padding: 4px 14px; border-left: 2px solid rgba(229, 181, 103, .4); font-size: clamp(15px, 1.6vw, 21px); font-weight: 720; letter-spacing: -.02em; white-space: nowrap; color: var(--ink); }
-.gate { padding-bottom: clamp(46px, 5vw, 64px); }
-.gate .node { fill: var(--panel-solid); stroke: var(--ink); stroke-width: 3.5; transition: stroke .35s, filter .35s; }
-.gate .node.on { stroke: var(--gold); filter: drop-shadow(0 0 10px rgba(229, 181, 103, .65)); }
-.track .dots circle { fill: var(--ink); }
-.gate b, .track b { position: absolute; transform: translateX(-50%); font-size: clamp(13px, 1.4vw, 19px); font-weight: 720; letter-spacing: -.02em; white-space: nowrap; color: var(--ink); }
-.gate b { bottom: clamp(18px, 2vw, 28px); }
-.gate b.g, .track b.g { color: var(--gold-2); }
-
-/* FAQ */
-.faq-section { padding: 96px 0; }
-.faq-all > summary { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); font-size: 16px; font-weight: 720; cursor: pointer; list-style: none; transition: border-color .3s, background .3s; }
-.faq-all > summary::-webkit-details-marker { display: none; }
-.faq-all > summary:hover { border-color: rgba(229, 181, 103, .55); background: var(--panel-2); }
-.faq-all > summary::after { content: '+'; color: var(--gold); font: 400 22px/1 var(--mono); }
-.faq-all[open] > summary { margin-bottom: 16px; border-color: rgba(229, 181, 103, .4); }
-.faq-all[open] > summary::after { content: '−'; }
-.faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.faq { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); transition: border-color .35s, background .35s; }
-.faq:hover { border-color: rgba(229, 181, 103, .5); background: var(--panel-2); }
-.faq h3 { font-size: 16px; color: var(--ink); }
-.faq p { margin-top: 9px; color: var(--ink-2); font-size: 13px; line-height: 1.85; }
-
-/* CTA */
-.cta-section { padding: 150px 0 150px; text-align: center; overflow: hidden; }
-.cta-orbit { position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; margin: -320px 0 0 -320px; border: 1px solid rgba(229, 181, 103, .18); border-radius: 50%; transform: rotateX(66deg) rotateZ(12deg); pointer-events: none; box-shadow: 0 0 80px rgba(229, 181, 103, .07) inset; }
-.cta-orbit::after { position: absolute; inset: 12%; content: ''; border: 1px dashed rgba(143, 180, 232, .16); border-radius: 50%; }
-.cta-section .section-heading { position: relative; z-index: 1; margin: auto; }
-.cta-section .section-heading p { margin-right: auto; margin-left: auto; }
-.cta-section .button-primary { margin-top: 32px; }
-.reveal { opacity: 0; transform: translateY(35px); }
-
-@media (max-width: 900px) {
-  .hero { min-height: 0; padding: 108px 0 56px; }
-  .hero-inner { grid-template-columns: 1fr; gap: 38px; }
-  .hero-card { order: 2; }
-}
-@media (max-width: 620px) {
-  .hero-copy h1 { font-size: 40px; }
-  .button-primary { width: 100%; }
-  .hero-actions { gap: 14px; }
-  .hero-link { width: 100%; text-align: center; border: 0; }
-  .hero-points { grid-template-columns: 1fr; gap: 14px; }
-  .hero-points li { grid-template-columns: auto 1fr; align-items: baseline; gap: 10px; }
-  .faq-grid { grid-template-columns: 1fr; }
-  .section { padding: 88px 0; }
-  .section-heading { margin-bottom: 36px; }
-  .section-heading h2 { font-size: 32px; }
-  .section-heading p { font-size: 14px; }
-  .things { grid-template-columns: 1fr; }
-  .things-labels { display: flex; flex-wrap: wrap; gap: 8px; }
-  .things-labels li { padding: 4px 12px; border-left: 0; border: 1px solid rgba(229, 181, 103, .35); border-radius: 999px; font-size: 15px; }
-  .cta-orbit { width: 380px; height: 380px; margin: -190px 0 0 -190px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .navbar.scrolled, .mobile-menu, .hero-card, .faq, .faq-all > summary { background: var(--bg-2); backdrop-filter: none; }
-}
-@media (prefers-contrast: more) {
-  .navbar.scrolled { background: var(--bg); box-shadow: 0 1px 0 var(--line-2); }
-  .faq, .faq-all > summary, .hero-card { background: var(--panel-solid); }
-}
-</style>
+<link rel="stylesheet" href="assets/withyou.css">
 </head>
 <body>
-<canvas id="bgCanvas" aria-hidden="true"></canvas>
-<header class="navbar" id="navbar">
-  <div class="container nav-inner">
-    <a class="brand" href="#top"><img class="brand-mark" src="assets/logo-mark-light.svg" alt="WithYou 北斗星盘标志" width="34" height="34"><span>WithYou</span></a>
-    <nav class="nav-links" aria-label="主导航">
-      <a href="#principle">三件事</a>
-      <a href="#method">怎么判断</a>
-      <a href="#engine">节奏引擎</a>
-      <a href="#faq">常见问题</a>
-      <a href="help.html">使用帮助</a>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-shell">
+    <a class="brand" href="#top" aria-label="WithYou 首页">
+      <img src="assets/logo-mark.svg" alt="WithYou 北斗星盘标志" width="32" height="32">
+      <span class="brand-word">WithYou</span>
+      <span class="brand-slash">/</span>
+      <span class="brand-sub">关系研究智能体</span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#why">为什么研究</a>
+      <a href="#capabilities">能帮你什么</a>
+      <a href="#case">看个例子</a>
+      <a href="#trust">为什么可信</a>
     </nav>
-    <a class="nav-cta" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">进入带练 <span>↗</span></a>
-    <button class="mobile-toggle" id="mobileToggle" aria-label="打开菜单" aria-expanded="false">☰</button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#principle">三件事</a>
-    <a href="#method">怎么判断</a>
-    <a href="#engine">节奏引擎</a>
-    <a href="#faq">常见问题</a>
-    <a href="help.html">使用帮助</a>
+    <a class="nav-cta" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">进入 WithYou <span>↗</span></a>
   </div>
 </header>
-<main id="top">
-  <section class="hero" id="hero">
-    <div class="container hero-inner">
+
+<main id="main">
+  <!-- ── HERO ── -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow">先判断，再说话</div>
-        <h1>先看懂关系，<br>再说<em>下一句</em>。</h1>
-        <p class="hero-lead">聊天不是话术，是展示、表达、修复三件事的练习。WithYou 先帮你看清她的态度、你们到了哪一步、有没有窗口，再给你能直接发的下一句。</p>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> WITHYOU · 关系研究智能体</p>
+        <h1 id="heroTitle">把关系当作研究，<br><em>再决定下一句。</em></h1>
+        <p class="hero-lead">把聊天材料、时间线和长期记忆放在一起，看清关系走到哪一步，再给出能直接用的回复。</p>
         <div class="hero-actions">
-          <a class="button-primary" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">开始分析聊天 <span>↗</span></a>
-          <a class="hero-link" href="#principle">看看怎么判断 ↓</a>
+          <a class="button-primary" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">开始一次关系研究 <span>↗</span></a>
+          <a class="button-quiet" href="#why">看看它怎么判断 <span>↓</span></a>
         </div>
-        <ul class="hero-points">
-          <li><b>先判断</b><span>态度 · 阶段 · 窗口</span></li>
-          <li><b>再回复</b><span>给依据和参考回复</span></li>
-          <li><b>不丢进度</b><span>换对话也接得上来路</span></li>
-        </ul>
       </div>
-      <figure class="hero-card" aria-label="真实示例：不是她冷淡，是这一轮你推进太快">
-        <div class="hc-head">
-          <span class="hc-pill">真实示例 · 先判一次</span>
-          <span class="hc-meta">推进太快 · 温度 中</span>
+
+      <div class="hero-visual">
+        <div class="orb-stage" id="orbStage" aria-label="关系研究星图：证据、关系进程与判断在同一个关系场中连接">
+          <canvas id="orbitCanvas" aria-hidden="true"></canvas>
+          <div class="orb-fallback" aria-hidden="true">
+            <svg viewBox="0 0 420 420" fill="none">
+              <circle cx="210" cy="210" r="156" stroke="#141a17" stroke-opacity=".2"/>
+              <ellipse cx="210" cy="210" rx="188" ry="116" stroke="#2f6b53" stroke-opacity=".55" transform="rotate(-24 210 210)"/>
+              <ellipse cx="210" cy="210" rx="140" ry="190" stroke="#8fb7a2" stroke-opacity=".55" transform="rotate(38 210 210)"/>
+              <circle cx="210" cy="210" r="46" stroke="#141a17" stroke-opacity=".34"/>
+              <circle cx="210" cy="210" r="12" fill="#2f6b53"/>
+              <circle cx="68" cy="128" r="5" fill="#141a17"/>
+              <circle cx="330" cy="114" r="6" fill="#2f6b53"/>
+              <circle cx="328" cy="314" r="5" fill="#8fb7a2"/>
+              <circle cx="102" cy="302" r="4" fill="#141a17"/>
+              <path d="M68 128L210 210L330 114M210 210L328 314L102 302" stroke="#141a17" stroke-opacity=".16"/>
+            </svg>
+          </div>
+          <div class="orb-corner orb-corner-tl">关系场</div>
+          <div class="orb-result" aria-hidden="true">
+            <span class="orb-result-k">当前判断</span>
+            <strong>先修复，不解释。</strong>
+            <div class="orb-result-meta"><span>窗口 小</span><span>置信度 68%</span></div>
+          </div>
         </div>
-        <div class="hc-timeline" aria-hidden="true">
-          <i class="hc-dot her"></i><i class="hc-dot you"></i><i class="hc-dot her"></i><i class="hc-dot you"></i><i class="hc-dot her"></i><i class="hc-dot you"></i><i class="hc-dot mark"></i><i class="hc-dot mark"></i><i class="hc-dot her"></i><i class="hc-dot good"></i><i class="hc-dot good"></i><i class="hc-dot pending"></i>
-        </div>
-        <figcaption class="hc-cap">把这一句放回整段关系：周三你连发三条，周五她又主动找了你两次。</figcaption>
-        <div class="hc-chat">
-          <span class="hc-bub you"><small>你的原话 · 周三 22:40</small>怎么不回我</span>
-          <span class="hc-bub you"><small>你的原话 · 周三 23:05</small>是不是我哪里做得不好</span>
-          <span class="hc-bub her"><small>她的原话 · 周四 22:40</small>嗯嗯</span>
-          <span class="hc-bub her"><small>她的原话 · 周五 21:16</small>你今天怎么样呀</span>
-        </div>
-        <div class="hc-verdict"><span>判断</span><b>不是她冷淡，是这一轮你推进太快。</b></div>
-        <div class="hc-tags"><i>态度 · 稳</i><i>阶段 · 熟悉</i><i>窗口 · 小</i></div>
-        <div class="hc-foot">
-          <div class="hc-act"><span>这一轮</span><b>稳住</b><p>先别发：<b>那条追问进度的话</b>。</p></div>
-          <div class="hc-reply"><small>参考回复</small><blockquote>“感觉你最近有点忙，先忙你的。等你有空了再聊。”</blockquote></div>
-        </div>
-      </figure>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <a class="scroll-cue" href="#why">继续往下看 <span>↓</span></a>
     </div>
   </section>
-  <section class="section tint-section" id="principle">
+
+  <!-- ── WHY ── -->
+  <section class="section" id="why" aria-labelledby="whyTitle">
     <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">三件事 · THREE THINGS</div><h2>三个动作<br>决定关系的<em>走向</em></h2><p>展示、表达、修复。每一轮只抓一件，做到位。</p></div>
-      <div class="things reveal">
-        <svg viewBox="0 0 900 420" aria-hidden="true">
-          <circle class="dot" cx="8" cy="210" r="8"/>
-          <path pathLength="1" d="M8 210C200 210 300 130 470 90"/>
-          <path class="thin" pathLength="1" d="M470 90C600 50 750 30 900 24"/>
-          <path class="thin" pathLength="1" d="M470 90C620 75 760 63 900 63"/>
-          <path class="thin" pathLength="1" d="M470 90C600 110 750 102 900 102"/>
-          <path pathLength="1" d="M8 210H560"/>
-          <path class="g" pathLength="1" d="M900 210H500"/>
-          <circle class="ring" cx="500" cy="210" r="10"/>
-          <path pathLength="1" d="M8 210C200 210 280 357 430 357"/>
-          <path pathLength="1" d="M570 357H900"/>
-          <path class="g" pathLength="1" d="M430 357H570"/>
-        </svg>
-        <ul class="things-labels"><li>会展示</li><li>会表达</li><li>会修复</li></ul>
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">01 / 为什么</p>
+          <h2 id="whyTitle">一句消息，<br>有太多<em>解释</em>。</h2>
+        </div>
+        <p class="section-intro">同一个“嗯”，可能是累了、降温，也可能只是试探。先看上下文，再下判断。</p>
+      </div>
+
+      <div class="why-grid reveal">
+        <div class="why-copy">
+          <p class="why-lead">不是给一个答案，<br>而是让下一步更清楚。</p>
+          <p>普通回复只问“怎么回”。WithYou 先看：关系在哪一步，这句话是在接、在退，还是在等你表态。</p>
+        </div>
+
+        <div class="hypothesis-board" aria-label="同一句消息的多种可能解释">
+          <div class="quote-block">
+            <strong>“嗯。”</strong>
+            <span>Ta 刚发来的回复</span>
+          </div>
+          <div class="hypothesis-list">
+            <div class="hypothesis">
+              <span class="hypothesis-label">可能 A</span>
+              <b>只是累了</b>
+              <p>看回复间隔、是否次日主动。</p>
+            </div>
+            <div class="hypothesis">
+              <span class="hypothesis-label">可能 B</span>
+              <b>正在降温</b>
+              <p>看最近一周的投入变化。</p>
+            </div>
+            <div class="hypothesis">
+              <span class="hypothesis-label">可能 C</span>
+              <b>在等你表态</b>
+              <p>看前后文和你说过什么。</p>
+            </div>
+          </div>
+          <p class="board-foot">单句只是线索，不是结论。</p>
+        </div>
       </div>
     </div>
   </section>
-  <section class="section tint-section" id="method">
+
+  <!-- ── CAPABILITIES ── -->
+  <section class="section" id="capabilities" aria-labelledby="capTitle">
     <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">判断优先 · METHOD</div><h2>不是急着教你怎么回<br>是先帮你<em>看清情况</em></h2><p>三个判断先落地，才轮到下一句。</p></div>
-      <div class="gate reveal">
-        <svg viewBox="0 0 900 190" aria-hidden="true">
-          <circle class="dot" cx="8" cy="100" r="8"/>
-          <path pathLength="1" d="M8 100H580"/>
-          <path class="g" pathLength="1" d="M580 100H900"/>
-          <circle class="node" cx="180" cy="100" r="11"/>
-          <circle class="node" cx="360" cy="100" r="11"/>
-          <circle class="node" cx="540" cy="100" r="11"/>
-        </svg>
-        <b style="left:20%">态度</b><b style="left:40%">阶段</b><b style="left:60%">窗口</b><b class="g" style="left:82%">下一句</b>
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">02 / 能帮你什么</p>
+          <h2 id="capTitle">一次判断，给你<br>三样<em>用得上的东西</em>。</h2>
+        </div>
+        <p class="section-intro">进程、判断、回复，一次说清。</p>
+      </div>
+
+      <div class="capability-list reveal">
+        <article class="capability">
+          <div class="cap-index">01</div>
+          <div class="cap-copy">
+            <h3>关系进程</h3>
+            <p>现在在哪一步、温度往哪走、有没有窗口。</p>
+          </div>
+          <div class="cap-visual" aria-label="关系进程示意">
+            <div class="visual-head"><span>关系进程</span><b>熟悉 · 节奏放缓</b></div>
+            <div class="stage-track" aria-hidden="true">
+              <span class="stage-node done">初识</span>
+              <span class="stage-node current">熟悉</span>
+              <span class="stage-node">暧昧</span>
+              <span class="stage-node">确认</span>
+            </div>
+            <div class="stage-summary">
+              <span class="mini-chip">窗口：小</span>
+              <span class="mini-chip hot">观察 · 不推进</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="capability">
+          <div class="cap-index">02</div>
+          <div class="cap-copy">
+            <h3>有依据的判断</h3>
+            <p>结论带证据、反证和置信度，可以被修正。</p>
+          </div>
+          <div class="cap-visual" aria-label="判断结构示意">
+            <div class="judgment-verdict">
+              <span>结论</span>
+              <b>Ta 不是冷淡，是在等一个更具体的回应。</b>
+            </div>
+            <div class="judgment-line"><span>依据</span><p>Ta 回了，也从“下次”改成了“周六下午”。</p></div>
+            <div class="judgment-line"><span>反证</span><p>还要看 Ta 是否确认地点。</p></div>
+            <div class="confidence"><span class="confidence-bar"><i></i></span><b>置信度 68%</b></div>
+          </div>
+        </article>
+
+        <article class="capability">
+          <div class="cap-index">03</div>
+          <div class="cap-copy">
+            <h3>能直接用的回复</h3>
+            <p>先给这一轮的动作，再给候选表达。</p>
+          </div>
+          <div class="cap-visual" aria-label="回复方案示意">
+            <div class="visual-head"><span>回复</span><b>这一轮</b></div>
+            <div class="reply-action"><span>动作</span><b>修复</b><span>· 不解释 · 不追问</span></div>
+            <blockquote class="reply-quote">“昨天是我说话带情绪了，跟你没关系。你先忙，等你想聊我们再聊。”</blockquote>
+            <p class="reply-avoid"><b>先别发：</b>长段解释、连环追问。</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
-  <section class="section tint-section" id="engine">
+
+  <!-- ── CASE STUDY ── -->
+  <section class="section case-section" id="case" aria-labelledby="caseTitle">
     <div class="container">
-      <div class="section-heading reveal"><div class="eyebrow">节奏引擎 · RHYTHM ENGINE</div><h2>换对话不丢<br>关系进度<em>一直在案</em></h2><p>节奏跟着这段关系走，不属于任何一次聊天。</p></div>
-      <div class="track reveal">
-        <svg viewBox="0 0 900 310" aria-hidden="true">
-          <path pathLength="1" d="M8 80H760"/>
-          <path pathLength="1" d="M140 160H760"/>
-          <path pathLength="1" d="M320 240H760"/>
-          <path class="g" pathLength="1" d="M760 48V272"/>
-          <path class="g" pathLength="1" d="M760 80H900"/>
-          <g class="dots"><circle cx="200" cy="80" r="6"/><circle cx="400" cy="80" r="6"/><circle cx="600" cy="80" r="6"/><circle cx="300" cy="160" r="6"/><circle cx="500" cy="160" r="6"/><circle cx="700" cy="160" r="6"/><circle cx="450" cy="240" r="6"/><circle cx="600" cy="240" r="6"/></g>
-        </svg>
-        <b class="g" style="left:84.4%;top:2%">同一段进度</b>
+      <div class="case-head-row reveal">
+        <div class="section-head">
+          <p class="kicker">03 / 看个例子</p>
+          <h2 id="caseTitle">看一次判断，<br>而不是一句<em>神回复</em>。</h2>
+        </div>
+        <div class="case-tabs" role="tablist" aria-label="判断示例">
+          <button class="case-tab is-active" type="button" role="tab" aria-selected="true" data-case-tab="repair" aria-controls="caseBoard">聊崩修复</button>
+          <button class="case-tab" type="button" role="tab" aria-selected="false" data-case-tab="cool" aria-controls="caseBoard">降温观察</button>
+          <button class="case-tab" type="button" role="tab" aria-selected="false" data-case-tab="push" aria-controls="caseBoard">想推进</button>
+        </div>
+      </div>
+
+      <div class="case-board reveal" id="caseBoard" role="tabpanel" aria-live="polite">
+        <div class="case-chat">
+          <p class="case-panel-label"><span>聊天材料</span><b id="caseMeta">2 轮对话 · 隔天补发</b></p>
+          <div class="chat-thread" id="caseChatThread" aria-live="polite">
+            <div class="bubble me"><span class="meta">周三 22:40</span>算了，随你怎么想。</div>
+            <div class="bubble other"><span class="meta">周三 22:46</span>行，那你先忙吧。</div>
+            <div class="bubble me"><span class="meta">周四 09:12</span>昨天语气不好，抱歉。</div>
+            <div class="bubble other"><span class="meta">周四 10:04</span>没事。</div>
+          </div>
+        </div>
+
+        <div class="case-report">
+          <p class="report-kicker">判断结果</p>
+          <h3 class="report-verdict" id="caseVerdict">不是“没事”，是 Ta 还在观察你。现在别追问，先让修复落地。</h3>
+          <div class="report-chips" id="caseTags">
+            <span class="report-chip accent">熟悉 · 降温</span>
+            <span class="report-chip">窗口 小</span>
+            <span class="report-chip">置信度 68%</span>
+          </div>
+          <div class="report-grid">
+            <div class="report-block">
+              <h4>依据</h4>
+              <ul id="caseEvidence">
+                <li>“行，那你先忙吧”是退出对话，不是继续争论。</li>
+                <li>次日只回“没事”，防备还没有完全放下。</li>
+                <li>你已经承认语气问题，修复动作开始生效。</li>
+              </ul>
+            </div>
+            <div class="report-block">
+              <h4>反证</h4>
+              <p class="report-counter" id="caseCounter">也可能是 Ta 当天确实累，或不想把冲突扩大；需要看 Ta 后续是否主动延展。</p>
+            </div>
+          </div>
+          <div class="report-action">
+            <p><span class="mono" style="color:var(--muted);font-size:9px;letter-spacing:.08em">这一轮</span>　<b id="caseAction">修复</b></p>
+            <p id="caseActionText">发一条短句，承认语气、不甩原因、不追问；发完把空间留出来。先别发长解释，也别问“你是不是还在生气”。</p>
+          </div>
+          <div class="report-reply">
+            <small>参考回复</small>
+            <blockquote id="caseReply">昨天是我说话带情绪了，跟你没关系。你先忙，等你想聊我们再聊。</blockquote>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <section class="section faq-section" id="faq">
+
+  <!-- ── TRUST ── -->
+  <section class="section boundaries-section" id="trust" aria-labelledby="trustTitle">
     <div class="container">
-      <details class="faq-all reveal">
-      <summary>常见问题 · 9 条</summary>
-      <div class="faq-grid">
-        <article class="faq reveal"><h3>我应该发多长的聊天记录？</h3><p>优先发最近能体现变化的几轮，再补充必要背景。太短看不出节奏，太长可以分批发送。</p></article>
-        <article class="faq reveal"><h3>一定要先建画像吗？</h3><p>不需要。临时分析可以直接从聊天页开始；确定要长期跟进时，再建立对象档案。</p></article>
-        <article class="faq reveal"><h3>推荐回复可以直接复制吗？</h3><p>可以参考，但先确认它和真实关系、你的说话方式一致。判断是建议，不替你做现实承诺。</p></article>
-        <article class="faq reveal"><h3>分析结果不准确怎么办？</h3><p>补充上下文，指出哪一处不符合，再让 WithYou 基于新信息重判，不要只重复问同一个问题。</p></article>
-        <article class="faq reveal"><h3>分析开头那段整体脉络是什么？</h3><p>那是节奏引擎自动生成的进度盘点：关系走到第几步、哪些事还没收尾、这一轮建议先做什么——不用从头回忆背景。</p></article>
-        <article class="faq reveal"><h3>换了新对话，分析还能接上之前的进度吗？</h3><p>能。节奏记录跟着这段关系走，不属于任何一次聊天；换个聊天继续发，也能接上来路。</p></article>
-        <article class="faq reveal"><h3>为什么要反复练基础动作？</h3><p>因为大部分人卡的从来不是缺少奇招，而是基础动作做不稳定。把展示、表达、修复练到内化，上层的方法才执行得走样不了。</p></article>
-        <article class="faq reveal"><h3>更深层的内容什么时候学？</h3><p>按档位来：学员版先把基础动作跑通，私教版做带练纠偏和因人微调，导师版再进行更深的认知探讨。地基稳了，上层才接得住。</p></article>
-        <article class="faq reveal"><h3>WithYou 是替我聊天吗？</h3><p>不是。它负责看懂局面、给出依据和练习重点，决定和表达始终由你来——练的就是你自己的动作。</p></article>
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">04 / 为什么可信</p>
+          <h2 id="trustTitle">判断，不是<br><em>一次猜出来的</em>。</h2>
+        </div>
+        <p class="section-intro">同一段对话，会从几个角度交叉核对。有冲突时，把不确定说清楚。</p>
       </div>
-      </details>
+      <div class="trust-layout reveal">
+        <div class="trust-points">
+          <article class="trust-point">
+            <span class="num">01</span>
+            <h3>多角度核对</h3>
+            <p>情绪、关系进程、现实处境和表达分寸，一起看。</p>
+          </article>
+          <article class="trust-point">
+            <span class="num">02</span>
+            <h3>有依据，也有反证</h3>
+            <p>结论能回到原话和时间线，也写清什么会推翻它。</p>
+          </article>
+          <article class="trust-point">
+            <span class="num">03</span>
+            <h3>不替你行动</h3>
+            <p>WithYou 给判断，下一步始终由你决定。</p>
+          </article>
+        </div>
+        <div class="trust-core" aria-label="判断内核动画：证据、反证与置信度">
+          <div class="core-visual" aria-hidden="true">
+            <span class="core-tag core-tag-a">证据</span>
+            <span class="core-tag core-tag-b">反证</span>
+            <span class="core-tag core-tag-c">置信度</span>
+            <div class="core-orb core-orb-large"></div>
+          </div>
+          <p class="core-title">判断内核</p>
+          <p class="core-desc">先看证据，再下判断</p>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="section cta-section">
-    <div class="cta-orbit"></div>
-    <div class="container"><div class="section-heading reveal"><div class="eyebrow" style="justify-content:center">START WITH CONTEXT</div><h2>下一句之前<br>先把<em>这一句看懂</em></h2><p>把聊天发给 WithYou。你不需要先想好问题，真实的语境就是最好的开始。产品系统仅限内部使用，注册入口已关闭。</p><a class="button-primary" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">开始使用 WithYou <span>↗</span></a></div></div>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="final-cta" aria-labelledby="ctaTitle">
+    <div class="container reveal">
+      <p class="kicker">开始使用</p>
+      <h2 id="ctaTitle">下一次回复之前，<br>先把关系<em>研究清楚</em>。</h2>
+      <a class="button-primary" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">进入 WithYou <span>↗</span></a>
+      <p class="cta-note">注册入口已开放 · 内部产品请联系 <a href="mailto:holmose@qq.com">holmose@qq.com</a> 开通</p>
+    </div>
   </section>
 </main>
-<footer class="footer"><div class="container footer-inner"><span class="footer-brand-mini"><img src="assets/logo-mark-light.svg" alt="" width="22" height="22">© 2026 WithYou · 产品系统仅限内部使用</span><div class="footer-links"><a href="help.html">使用帮助</a><a href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">进入产品 ↗</a></div></div></footer>
-<script defer src="assets/vendor/gsap.min.js"></script>
-<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-const navbar = document.getElementById('navbar');
-const toggle = document.getElementById('mobileToggle');
-const menu = document.getElementById('mobileMenu');
-window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 18), { passive: true });
-toggle.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? '×' : '☰';
-});
-menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  menu.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.textContent = '☰';
-}));
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (window.gsap && window.ScrollTrigger && !reducedMotion) {
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray('.reveal').forEach((element, index) => {
-    gsap.to(element, { scrollTrigger: { trigger: element, start: 'top 84%', once: true }, opacity: 1, y: 0, duration: .8, delay: (index % 4) * .07, ease: 'power3.out' });
-  });
-  gsap.set('.things path, .gate path, .track path', { strokeDashoffset: 1 });
-  gsap.timeline({ scrollTrigger: { trigger: '.things', start: 'top 78%', once: true } })
-    .to('.things path', { strokeDashoffset: 0, duration: .9, stagger: .17, ease: 'power2.out' })
-    .fromTo('.things .ring', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(2)', transformOrigin: '50% 50%' }, '-=0.5')
-    .to('.things path.g', { opacity: .55, duration: 1.7, repeat: -1, yoyo: true, ease: 'sine.inOut' }, '+=0.4');
 
-  const nodes = gsap.utils.toArray('.gate .node');
-  const gate = gsap.timeline({ scrollTrigger: { trigger: '.gate', start: 'top 78%', once: true } });
-  gate.to('.gate path:not(.g)', { strokeDashoffset: 0, duration: .9, ease: 'power2.out' });
-  nodes.forEach((n, i) => gate.call(() => n.classList.add('on'), null, 1 + i * .3));
-  gate.to('.gate path.g', { strokeDashoffset: 0, duration: .8, ease: 'power2.out' }, 2.1);
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-brand"><img src="assets/logo-mark.svg" alt="" width="22" height="22">© 2026 WithYou · 关系研究智能体</span>
+    <div class="footer-links">
+      <a href="https://www.withyou.net.cn" target="_blank" rel="noopener noreferrer">官网</a>
+      <a href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">进入产品 ↗</a>
+      <a href="mailto:holmose@qq.com">holmose@qq.com</a>
+    </div>
+  </div>
+</footer>
 
-  gsap.timeline({ scrollTrigger: { trigger: '.track', start: 'top 78%', once: true } })
-    .to('.track path:not(.g)', { strokeDashoffset: 0, duration: .9, stagger: .22, ease: 'power2.out' })
-    .from('.track .dots circle', { opacity: 0, duration: .3, stagger: .07 }, .3)
-    .to('.track path.g', { strokeDashoffset: 0, duration: .8, stagger: .25, ease: 'power2.out' }, 1.5);
-}
-});
-</script>
-<script type="module" src="assets/ambient.js"></script>
+<script defer src="assets/withyou-page.js"></script>
+<script type="module" src="assets/withyou-orbit.js"></script>
 </body>
 </html>
