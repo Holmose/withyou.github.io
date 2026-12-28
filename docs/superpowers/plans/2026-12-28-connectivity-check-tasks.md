@@ -129,6 +129,21 @@ function buildDiagnosticsText({ verdict, healthProbe, pageProbe, speedProbe, onl
 
 ## 自检清单
 
-- 覆盖 spec：纯前端两级 no-cors 探测（`/health` → `/`，各 4.5s 超时，探测1失败跳过探测2，总最坏 ≤9s）、abort 区分 timeout/failed、offline/unsupported、7 类判定文案（不夸大）、details/复制诊断、隐私零上报、首页三处入口、无第三方依赖。
-- 硬边界：**零服务器/nginx/DEEIX 改动**；页面运行时只请求本站静态文件与 `https://chat.withyou.net.cn/health?...`、`https://chat.withyou.net.cn/...` 各一次/轮；主文案不得出现「服务正常」「DNS 被污染」等断言或内部术语。
+- 覆盖 spec：纯前端两级 no-cors 探测（`/health` → `/`，各 4.5s 超时，探测1失败跳过探测2）+ 页面可达后的下载测速（约 24KB 固定图，5s 超时，偏慢自动复测取较快）、abort 区分 timeout/failed、offline/unsupported、8 类判定文案（不夸大）、details/复制诊断、隐私零上报、首页三处入口、无第三方依赖。
+- 硬边界：**零服务器/nginx/DEEIX 改动**；页面运行时只请求本站静态文件与 `https://chat.withyou.net.cn/health?...`、`https://chat.withyou.net.cn/...` 各一次/轮 + 页面可达后 `https://chat.withyou.net.cn/pwa/icon-512.png?...` 1 次（偏慢时最多 2 次）；主文案不得出现「服务正常」「DNS 被污染」等断言或内部术语。
 - 已知限制（spec 已写入）：纯前端 no-cors 无法读取状态码/响应体，因此不能检测维护 503/应用 502/认证页/账号，也不能保证页面资源完整加载；reachable 只表示浏览器收到入口与页面响应。
+
+
+---
+
+## TC4 验收记录（真实执行，2026-12-28）
+
+- 自动化：`node --test tests/connectivity-core.test.cjs` → `tests 19 / pass 19 / fail 0`（含 classifySpeed 阈值、测速顺序/复测/超时/失败、diagnostics）。
+- 部署：GitHub Pages run `52290594965` success；`https://www.withyou.net.cn/connect.html` 200。
+- 生产真机（Playwright Chrome，`https://www.withyou.net.cn/connect.html`）：
+  - 桌面：标题「可以连到 WithYou」，用时 1.7 秒；四行 `device=ok 在线 / entry=ok 可连接 623ms / page=ok 已响应 328ms / speed=ok 正常 764ms`；chat 请求仅 `/health`、`/`、`/pwa/icon-512.png` 各 1 次；无第三方请求、无 console error；`details` 展示 `loaded (764ms) 正常`。
+  - 移动端 390px：`scrollWidth - innerWidth = 0`，标题/四行正常（speed 较快）。
+  - 首页：`a[href="connect.html"]` 3 个；无 chat 请求、无第三方请求。
+- 本地边界场景（Playwright Chrome，localhost:8765）：离线 → 三/四行未检测、零 chat 请求；阻断 chat 域 → `连不上 WithYou`；CDP 150kbps → `reachable_slow` 偏慢（2 次测速，1485ms，用时 3.9s）；50kbps → 很慢（3987ms，用时 8.9s）；阻断测速图 → 结论仍 reachable、下载测速行 `测速失败`、summary 说明无法判断真实速度；复制诊断内容含时间/地址/入口/页面/下载测速/判定/说明/网络类型/质量估算/测速说明，无 query/cookie/IP。
+- 边界：`git diff --stat` 仅官网静态文件（`index.html`、`connect.html`、`assets/*`、`tests/*`、`docs/*`）；全程未修改生产 nginx/DEEIX/服务器。
+- 截图：本地 `.tmp/connect-speed-desktop.png`、`.tmp/connect-slow-mobile.png`（不提交）。
