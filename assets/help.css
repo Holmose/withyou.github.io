@@ -39,7 +39,7 @@
 .help-toc-list .toc-sub a.active { color: var(--gold-2); }
 
 /* 移动端 chips TOC */
-.help-chips { display: none; gap: 8px; overflow-x: auto; padding: 10px clamp(20px, 5vw, 56px); position: sticky; top: 64px; z-index: 35; border-bottom: 1px solid var(--line); background: rgba(8, 10, 16, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); scrollbar-width: none; }
+.help-chips { display: none; align-items: center; min-height: 52px; gap: 8px; overflow-x: auto; padding: 10px clamp(20px, 5vw, 56px); position: sticky; top: 64px; z-index: 35; border-bottom: 1px solid var(--line); background: rgba(8, 10, 16, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); scrollbar-width: none; }
 .help-chips::-webkit-scrollbar { display: none; }
 .help-chips a { flex: none; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink-2); font-size: .79rem; white-space: nowrap; }
 .help-chips a.active { border-color: transparent; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #14110a; font-weight: 700; }
