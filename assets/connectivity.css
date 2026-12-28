@@ -1,0 +1,336 @@
+/* ============================================================
+   WithYou · 连接检测页（复用 withyou.css 的配色与字体）
+   ============================================================ */
+.connect-main {
+  position: relative;
+  padding: 126px 0 86px;
+}
+.connect-main .connect-wrap {
+  width: min(880px, calc(100% - var(--gutter) * 2));
+}
+.connect-head h1 {
+  margin: 18px 0 0;
+  font-family: var(--display);
+  font-size: clamp(38px, 5.8vw, 60px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.connect-lead {
+  max-width: 42em;
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+.connect-lead strong { color: var(--ink); font-weight: 650; }
+
+.connect-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .66);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.connect-status::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  content: "";
+  background: var(--accent);
+}
+.connect-status[data-level="error"]::before { background: #a33a2b; }
+.connect-status[data-level="warn"]::before { background: #a1661f; }
+.connect-status[data-level="idle"]::before { background: var(--muted); opacity: .55; }
+
+.connect-rows {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.connect-row {
+  display: flex;
+  gap: 13px;
+  min-width: 0;
+  padding: 18px 17px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .64);
+  box-shadow: 0 16px 40px -36px rgba(20, 35, 27, .32);
+  transition: border-color .2s ease, background .2s ease;
+}
+.connect-row[data-state="ok"] {
+  border-color: rgba(47, 107, 83, .34);
+  background: rgba(255, 255, 255, .86);
+}
+.connect-row[data-state="error"] {
+  border-color: rgba(163, 58, 43, .3);
+  background: rgba(255, 250, 248, .82);
+}
+.connect-row[data-state="warn"] {
+  border-color: rgba(161, 102, 31, .3);
+  background: rgba(255, 251, 245, .82);
+}
+.connect-row-index {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.connect-row-body { min-width: 0; }
+.connect-row-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+.connect-row-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 7px 0 0;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.connect-row-state::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  content: "";
+  background: var(--muted);
+  opacity: .4;
+}
+.connect-row[data-state="ok"] .connect-row-state { color: var(--accent-deep); }
+.connect-row[data-state="ok"] .connect-row-state::before { background: var(--accent); opacity: 1; }
+.connect-row[data-state="error"] .connect-row-state { color: #8f3023; }
+.connect-row[data-state="error"] .connect-row-state::before { background: #a33a2b; opacity: 1; }
+.connect-row[data-state="warn"] .connect-row-state { color: #7a4f16; }
+.connect-row[data-state="warn"] .connect-row-state::before { background: #a1661f; opacity: 1; }
+.connect-row-detail {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.connect-verdict {
+  margin-top: 22px;
+  padding: clamp(22px, 3.4vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper-soft);
+  box-shadow: var(--shadow);
+}
+.connect-verdict[data-level="ok"] {
+  border-color: rgba(47, 107, 83, .28);
+  background: linear-gradient(180deg, #ffffff, rgba(228, 237, 231, .46));
+}
+.connect-verdict[data-level="error"] { border-color: rgba(163, 58, 43, .26); }
+.connect-verdict[data-level="warn"] { border-color: rgba(161, 102, 31, .3); }
+.verdict-kicker {
+  margin: 0;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.connect-verdict h2 {
+  margin: 11px 0 0;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.verdict-summary {
+  max-width: 48em;
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+.verdict-actions {
+  display: grid;
+  gap: 7px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.verdict-actions li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.verdict-actions li::before {
+  position: absolute;
+  left: 0;
+  top: .68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  content: "";
+  background: var(--accent);
+}
+.connect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 22px;
+}
+.connect-actions .button-primary {
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.connect-actions .button-primary:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+  transform: none;
+  box-shadow: none;
+}
+.button-ghost {
+  padding: 13px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.button-ghost:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: rgba(143, 183, 162, .12);
+}
+.button-ghost:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+.connect-actions .button-quiet { padding: 9px 2px; }
+.copy-feedback {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.connect-details {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .55);
+}
+.connect-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.connect-details summary::-webkit-details-marker { display: none; }
+.connect-details summary::after {
+  content: "展开";
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.connect-details[open] summary::after { content: "收起"; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line-soft);
+}
+.detail-grid > div { min-width: 0; }
+.detail-grid dt {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.detail-grid dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.detail-wide { grid-column: 1 / -1; }
+.detail-note {
+  margin: 0;
+  padding: 0 18px 16px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.connect-footnote {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.connect-footnote a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.connect-noscript {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+@media (max-width: 860px) {
+  .connect-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .connect-row { padding: 15px 16px 14px; }
+}
+@media (max-width: 520px) {
+  .connect-rows { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .connect-main { padding: 104px 0 64px; }
+  .connect-head h1 { font-size: clamp(34px, 10vw, 48px); }
+  .connect-lead { font-size: 13.5px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .connect-actions { gap: 10px 14px; }
+  .connect-actions .button-primary,
+  .button-ghost { padding: 12px 17px; font-size: 12.5px; }
+  .connect-actions .button-quiet { padding: 8px 2px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .connect-row,
+  .button-primary,
+  .button-ghost,
+  .connect-entry { transition: none; }
+}

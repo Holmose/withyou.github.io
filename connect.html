@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连接检测 · WithYou</title>
+<meta name="description" content="在浏览器本地测试到 chat.withyou.net.cn 的连通性和下载速度，不上传任何信息。">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/withyou.css">
+<link rel="stylesheet" href="assets/connectivity.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header scrolled">
+  <div class="nav-shell">
+    <a class="brand" href="index.html" aria-label="WithYou 首页">
+      <img src="assets/logo-mark.svg" alt="WithYou 北斗星盘标志" width="32" height="32">
+      <span class="brand-word">WithYou</span>
+      <span class="brand-slash">/</span>
+      <span class="brand-sub">连接检测</span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="index.html#why">为什么研究</a>
+      <a href="index.html#case">看个例子</a>
+    </nav>
+    <a class="nav-cta" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">进入 WithYou <span>↗</span></a>
+  </div>
+</header>
+
+<main id="main" class="connect-main">
+  <div class="container connect-wrap">
+    <header class="connect-head">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> WITHYOU · 连接检测</p>
+      <h1>连接检测</h1>
+      <p class="connect-lead">在你的浏览器里测试到 <strong>chat.withyou.net.cn</strong> 的连通性和下载速度。检测只在本地执行，只请求该域名，不上传任何信息。</p>
+    </header>
+
+    <p class="connect-status" id="connectStatus" role="status" aria-live="polite">准备检测…</p>
+
+    <div class="connect-rows" id="connectRows" aria-label="检测项目">
+      <article class="connect-row" data-key="device" data-state="idle">
+        <span class="connect-row-index" aria-hidden="true">01</span>
+        <div class="connect-row-body">
+          <p class="connect-row-label">设备网络</p>
+          <p class="connect-row-state" data-role="state">检查中…</p>
+          <p class="connect-row-detail" data-role="detail">浏览器在线状态</p>
+        </div>
+      </article>
+      <article class="connect-row" data-key="entry" data-state="idle">
+        <span class="connect-row-index" aria-hidden="true">02</span>
+        <div class="connect-row-body">
+          <p class="connect-row-label">WithYou 入口</p>
+          <p class="connect-row-state" data-role="state">检测中…</p>
+          <p class="connect-row-detail" data-role="detail">chat.withyou.net.cn/health</p>
+        </div>
+      </article>
+      <article class="connect-row" data-key="page" data-state="idle">
+        <span class="connect-row-index" aria-hidden="true">03</span>
+        <div class="connect-row-body">
+          <p class="connect-row-label">WithYou 页面</p>
+          <p class="connect-row-state" data-role="state">等待中…</p>
+          <p class="connect-row-detail" data-role="detail">chat.withyou.net.cn/</p>
+        </div>
+      </article>
+      <article class="connect-row" data-key="speed" data-state="idle">
+        <span class="connect-row-index" aria-hidden="true">04</span>
+        <div class="connect-row-body">
+          <p class="connect-row-label">下载测速</p>
+          <p class="connect-row-state" data-role="state">等待中…</p>
+          <p class="connect-row-detail" data-role="detail">chat.withyou.net.cn/pwa/icon-512.png</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="connect-verdict" id="connectVerdict" data-level="idle" aria-labelledby="verdictTitle">
+      <p class="verdict-kicker">检测结论</p>
+      <h2 id="verdictTitle">正在检测…</h2>
+      <p class="verdict-summary" id="verdictSummary">正在从你的浏览器发起检测，通常几秒内完成，慢网可能更久。</p>
+      <ul class="verdict-actions" id="verdictActions"></ul>
+      <div class="connect-actions">
+        <button class="button-primary" id="retryBtn" type="button">重新检测</button>
+        <button class="button-ghost" id="copyBtn" type="button" disabled>复制诊断信息</button>
+        <a class="button-quiet" href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">打开 WithYou <span>↗</span></a>
+        <a class="button-quiet" href="index.html">返回首页</a>
+      </div>
+      <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <details class="connect-details" id="connectDetails">
+      <summary>技术细节</summary>
+      <dl class="detail-grid">
+        <div><dt>时间</dt><dd id="detailTime">—</dd></div>
+        <div><dt>检测结果</dt><dd id="detailCode">—</dd></div>
+        <div><dt>入口</dt><dd id="detailEntry">—</dd></div>
+        <div><dt>页面</dt><dd id="detailPage">—</dd></div>
+        <div><dt>下载测速</dt><dd id="detailSpeed">—</dd></div>
+        <div><dt>设备在线</dt><dd id="detailOnline">—</dd></div>
+        <div><dt>网络类型</dt><dd id="detailConnection">—</dd></div>
+        <div><dt>连接质量估算</dt><dd id="detailQuality">—</dd></div>
+        <div class="detail-wide"><dt>检测地址</dt><dd>https://chat.withyou.net.cn/health<br>https://chat.withyou.net.cn/<br>https://chat.withyou.net.cn/pwa/icon-512.png</dd></div>
+        <div class="detail-wide"><dt>浏览器</dt><dd id="detailUA">—</dd></div>
+      </dl>
+      <p class="detail-note">跨域 no-cors 响应不暴露 HTTP 状态码与正文；结果只代表浏览器是否能收到响应，不代表应用服务健康或账号状态。下载测速通过加载约 24KB 的测试图片计时（偏慢或失败时自动复测一次，取较快结果），只反映本次下载速度，不代表完整带宽或网络制式。网络类型由浏览器提供（未提供时显示无法识别）；连接质量是浏览器的估算档位，不代表 Wi-Fi/有线/蜂窝等网络制式。</p>
+    </details>
+
+    <p class="connect-footnote">如果网络检测正常但仍打不开 WithYou，可能是服务端维护/临时故障、浏览器缓存或账号问题。需要帮助请联系 <a href="mailto:holmose@qq.com">holmose@qq.com</a>。</p>
+    <noscript><p class="connect-noscript">需要启用 JavaScript 才能运行连接检测；你也可以直接打开 <a href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">WithYou</a>。</p></noscript>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-brand"><img src="assets/logo-mark.svg" alt="" width="22" height="22">© 2026 WithYou · 关系研究智能体</span>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="https://chat.withyou.net.cn" target="_blank" rel="noopener noreferrer">进入产品 ↗</a>
+      <a href="mailto:holmose@qq.com">holmose@qq.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/connectivity-core.js" defer></script>
+<script src="assets/connectivity.js" defer></script>
+</body>
+</html>
