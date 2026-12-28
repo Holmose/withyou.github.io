@@ -309,7 +309,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   place-items: center;
   pointer-events: none;
 }
-.orb-stage.has-webgl .orb-fallback { display: none; }
+.orb-stage.has-orbit .orb-fallback { display: none; }
 .orb-fallback svg { width: 72%; height: auto; opacity: .8; }
 .orb-corner {
   position: absolute;
